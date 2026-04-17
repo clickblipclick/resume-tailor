@@ -1,0 +1,26 @@
+roles:
+  - id: acme-2022
+    company: Acme Corp
+    title: Senior Product Manager
+    start: 2022-03
+    end: present
+    location: Remote
+    tags: [pm, b2b, platform]
+    summary: Led the data platform team through a migration to a modern lakehouse.
+    bullets:
+      - id: acme-led-migration
+        text: Led migration of 40M+ records to a new lakehouse architecture, cutting query costs 35%.
+        tags: [leadership, data]
+        metrics: [{label: records, value: "40M+"}, {label: cost_reduction, value: "35%"}]
+      - id: acme-hired
+        text: Hired and onboarded 5 engineers across platform and infra.
+        tags: [hiring, leadership]
+skills:
+  - {name: Python, category: language, level: expert}
+  - {name: SQL, category: language, level: expert}
+  - {name: Postgres, category: infrastructure, level: advanced}
+education:
+  - id: nyu-bs
+    school: New York University
+    degree: B.S. Computer Science
+    year: 2016
