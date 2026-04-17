@@ -19,7 +19,13 @@ export async function resolveResume({
     (selectionsPath ? await readYaml(selectionsPath) : null);
 
   if (!selections) {
-    return { profile, roles: master.roles, skills: master.skills ?? [], education: master.education ?? [] };
+    return {
+      profile,
+      roles: master.roles,
+      skills: master.skills ?? [],
+      education: master.education ?? [],
+      recognition: master.recognition ?? [],
+    };
   }
 
   const roleById = Object.fromEntries((master.roles ?? []).map((r) => [r.id, r]));
@@ -41,5 +47,9 @@ export async function resolveResume({
     ? (master.skills ?? []).filter((s) => selections.skills_include.includes(s.name))
     : master.skills ?? [];
 
-  return { profile, roles, skills, education: master.education ?? [] };
+  const recognition = selections.recognition_include
+    ? (master.recognition ?? []).filter((r) => selections.recognition_include.includes(r.id))
+    : master.recognition ?? [];
+
+  return { profile, roles, skills, education: master.education ?? [], recognition };
 }

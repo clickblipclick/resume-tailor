@@ -22,6 +22,22 @@ describe("resolveResume", () => {
     expect(resume.skills).toEqual([
       { name: "Python", category: "language", level: "expert" },
     ]);
+    expect(resume.recognition).toEqual([
+      { id: "sample-award", title: "Sample Award", description: "Best Migration", year: 2023 },
+    ]);
+  });
+
+  test("recognition_include filters recognition entries by id", async () => {
+    const resume = await resolveResume({
+      profilePath: path.join(fixturesDir, "minimal-profile.yaml"),
+      masterPath: path.join(fixturesDir, "minimal-master.yaml"),
+      selectionsOverride: {
+        role_order: ["acme-2022"],
+        bullets: { "acme-2022": [] },
+        recognition_include: [],
+      },
+    });
+    expect(resume.recognition).toEqual([]);
   });
 
   test("without selections returns full master", async () => {

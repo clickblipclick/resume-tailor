@@ -16,3 +16,8 @@ roles:
         tags: [hiring]
 skills:
   - {name: Python, category: language, level: expert}
+recognition:
+  - id: sample-award
+    title: Sample Award
+    description: Best Migration
+    year: 2023

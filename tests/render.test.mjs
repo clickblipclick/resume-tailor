@@ -17,5 +17,7 @@ describe("renderResumeHtml", () => {
     expect(html).toContain("Hired 5 engineers in 6 months");
     expect(html).toContain('data-bullet-id="acme-hired-team"');
     expect(html).toContain('data-role-id="acme-2022"');
+    expect(html).toContain('data-recognition-id="sample-award"');
+    expect(html).toContain("Sample Award");
   });
 });

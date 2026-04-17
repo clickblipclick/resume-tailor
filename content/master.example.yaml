@@ -24,3 +24,8 @@ education:
     school: New York University
     degree: B.S. Computer Science
     year: 2016
+recognition:
+  - id: example-award
+    title: Example Industry Award
+    description: Best Data Platform Migration · Acme Corp
+    year: 2024

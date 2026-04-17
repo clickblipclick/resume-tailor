@@ -59,6 +59,19 @@
   </section>
   <% } %>
 
+  <% if (recognition && recognition.length) { %>
+  <section class="recognition">
+    <h2>Recognition</h2>
+    <ul>
+      <% recognition.forEach((r) => { %>
+        <li data-recognition-id="<%= r.id %>" itemprop="award">
+          <strong><%= r.title %></strong><% if (r.description) { %> — <%= r.description %><% } %><% if (r.year) { %> · <%= r.year %><% } %>
+        </li>
+      <% }) %>
+    </ul>
+  </section>
+  <% } %>
+
   <% if (education && education.length) { %>
   <section class="education">
     <h2>Education</h2>

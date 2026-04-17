@@ -27,3 +27,6 @@ h3 { font-size: 11pt; margin: 0.3rem 0 0.05rem; }
 .role li { margin-bottom: 0.1rem; }
 .skills ul { list-style: none; display: flex; flex-wrap: wrap; gap: 0.4rem; margin-left: 0; }
 .skills li { background: #f0f2f7; border-radius: 3px; padding: 0.05rem 0.4rem; font-size: 9.5pt; }
+
+.recognition ul { margin: 0.15rem 0 0.15rem 1.1rem; padding: 0; }
+.recognition li { margin-bottom: 0.1rem; }
