@@ -16,6 +16,9 @@ jobs/archive/*
 inbox/*
 !inbox/.gitkeep
 
+# Claude Code local permissions (machine-local)
+.claude/settings.local.json
+
 # Build artifacts / OS junk
 *.pdf
 !templates/**/*.pdf
