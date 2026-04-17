@@ -4,10 +4,9 @@ Tailor a YAML-driven resume to a specific job description, produce a one-page ta
 
 ## Quick start
 
-Prerequisites: [mise](https://mise.jdx.dev) for tool version pinning.
+Prerequisites: [Bun](https://bun.sh) 1.1+.
 
 ```bash
-mise install
 bun install
 bunx playwright install chromium
 bun run setup
