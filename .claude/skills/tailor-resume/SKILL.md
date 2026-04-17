@@ -1,0 +1,80 @@
+---
+name: tailor-resume
+description: Use when tailoring a resume to a specific pasted job description. Reads content/master.yaml and jobs/<slug>/job.md, proposes a selections.yaml with per-change reasoning, runs the render/measure/export loop, and enforces one-page output via human-approved cuts.
+---
+
+# Tailor Resume Skill
+
+## When to use
+
+User has created `jobs/<slug>/job.md` (or asks you to scaffold one via `bun run tailor <jd-file>`) and wants to generate a tailored one-page PDF.
+
+## Hard rules
+
+1. **Never apply a cut, override, or reordering without showing the user the specific change and the reason, and getting explicit approval.** Batch approval is fine ("looks good, proceed"); rejections can be specific ("all except 2 and 5").
+2. **Never skip the measure step.** Every selections change must be followed by `bun run render --out jobs/<slug>/resume.html` then `bun run measure --html jobs/<slug>/resume.html`.
+3. **Iteration cap: 5 fit-loop passes.** After the 5th, stop and ask the user for direction rather than thrashing.
+4. **One page only.** If `measure` reports `pages > 1`, do not export.
+
+## Workflow
+
+### 1. Gather context
+
+- Read `content/master.yaml` in full.
+- Read `jobs/<slug>/job.md` — the JD.
+- List `jobs/archive/` and read any prior `job.md` + `selections.yaml` for roles/companies that look similar to the current JD. Use these only as framing reference, not as authoritative.
+
+### 2. Propose initial selections
+
+Produce a proposed `selections.yaml` and present it as a diff-with-reasoning list. Format:
+
+```
+Including:
+  - acme-led-migration — JD emphasizes data platform work; this matches directly.
+  - acme-hired — JD mentions team growth.
+
+Excluding:
+  - globex-frontend-* — JD is backend-only; these would dilute focus.
+
+Rewording:
+  - acme-reduced-latency: "Cut API p95 latency 60%"
+    (original: "Improved API latency by 60%") — JD uses "p95" explicitly.
+```
+
+Wait for user approval. Apply approved changes to `jobs/<slug>/selections.yaml`.
+
+### 3. Render + measure
+
+Run:
+```
+bun run render --out jobs/<slug>/resume.html <path-to-selections.yaml>
+bun run measure --html jobs/<slug>/resume.html
+```
+
+Report the measure JSON back to the user.
+
+### 4. If overflowing, propose cuts
+
+If `pages > 1`:
+- Identify candidate cuts sized to the reported `overflow_lines`.
+- Present each as diff-with-reasoning (what you'd drop or shorten, and why this bullet is least critical given the JD).
+- Wait for approval.
+- Apply approved changes; return to step 3.
+
+After 5 iterations with no fit, stop and ask the user whether to: (a) relax a constraint, (b) manually edit, or (c) adjust the template/CSS.
+
+### 5. Export
+
+When `pages <= 1`:
+```
+bun run export --out jobs/<slug>/resume.pdf <path-to-selections.yaml>
+```
+
+### 6. Commit
+
+Commit the job folder on a branch named `job/<slug>` so iterations are traceable.
+
+## Editing discipline
+
+- Never edit `content/master.yaml` from this skill. Master is owner-curated. If the JD requires content that doesn't exist in master, raise it to the user explicitly — they decide whether to add to master or use a one-off override.
+- Bullet IDs are stable. Don't rename them.
