@@ -1,9 +1,6 @@
 # Dependencies
 node_modules/
 
-# Bun
-bun.lockb
-
 # Personal content — user supplies their own via setup
 content/master.yaml
 content/profile.yaml
