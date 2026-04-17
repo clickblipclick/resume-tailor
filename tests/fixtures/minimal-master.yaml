@@ -1,0 +1,18 @@
+roles:
+  - id: acme-2022
+    company: Acme
+    title: Senior PM
+    start: 2022-03
+    end: 2024-08
+    location: Remote
+    tags: [pm]
+    summary: Led platform team
+    bullets:
+      - id: acme-led-migration
+        text: Led migration of 40M records
+        tags: [leadership]
+      - id: acme-hired-team
+        text: Hired five engineers in six months
+        tags: [hiring]
+skills:
+  - {name: Python, category: language, level: expert}

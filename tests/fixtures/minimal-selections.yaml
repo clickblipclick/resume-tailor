@@ -1,0 +1,7 @@
+role_order: [acme-2022]
+bullets:
+  acme-2022:
+    - id: acme-led-migration
+    - id: acme-hired-team
+      override: Hired 5 engineers in 6 months for a growing platform team
+skills_include: [Python]
