@@ -1,0 +1,23 @@
+{
+  "name": "resume-tailor",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "preview": "bun run scripts/preview.mjs",
+    "render":  "bun run scripts/render.mjs",
+    "export":  "bun run scripts/export-pdf.mjs",
+    "measure": "bun run scripts/measure.mjs",
+    "tailor":  "bun run scripts/tailor.mjs",
+    "ingest":  "bun run scripts/ingest.mjs",
+    "setup":   "bun run scripts/setup.mjs",
+    "test":    "bun test"
+  },
+  "dependencies": {
+    "ejs": "^3.1.10",
+    "js-yaml": "^4.1.0",
+    "pdf-lib": "^1.17.1",
+    "pdf-parse": "^1.1.1",
+    "playwright": "^1.48.0",
+    "chokidar": "^3.6.0"
+  }
+}

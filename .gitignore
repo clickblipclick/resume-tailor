@@ -1,0 +1,26 @@
+# Dependencies
+node_modules/
+
+# Bun
+bun.lockb
+
+# Personal content — user supplies their own via setup
+content/master.yaml
+content/profile.yaml
+
+# Per-job work and archive stay local
+jobs/*
+!jobs/.gitkeep
+!jobs/archive/
+jobs/archive/*
+!jobs/archive/README.md
+
+# Ingestion inputs
+inbox/*
+!inbox/.gitkeep
+
+# Build artifacts / OS junk
+*.pdf
+!templates/**/*.pdf
+.DS_Store
+.env
