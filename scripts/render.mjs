@@ -22,9 +22,9 @@ export async function renderResumeHtml({
 // CLI: bun run render [selections.yaml] [--out path]
 if (import.meta.main) {
   const args = process.argv.slice(2);
-  const selectionsPath = args.find((a) => !a.startsWith("--"));
   const outFlag = args.indexOf("--out");
   const out = outFlag >= 0 ? args[outFlag + 1] : null;
+  const selectionsPath = args.find((a, i) => !a.startsWith("--") && i !== outFlag + 1);
 
   const html = await renderResumeHtml({
     selectionsPath,

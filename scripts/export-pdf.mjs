@@ -52,9 +52,9 @@ export async function exportPdfBuffer({
 
 if (import.meta.main) {
   const args = process.argv.slice(2);
-  const selectionsPath = args.find((a) => !a.startsWith("--"));
   const outFlag = args.indexOf("--out");
   const out = outFlag >= 0 ? args[outFlag + 1] : "resume.pdf";
+  const selectionsPath = args.find((a, i) => !a.startsWith("--") && i !== outFlag + 1);
 
   const pdf = await exportPdfBuffer({ selectionsPath });
   await fs.mkdir(path.dirname(path.resolve(out)), { recursive: true });
