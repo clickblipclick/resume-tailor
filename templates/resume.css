@@ -1,0 +1,29 @@
+@page { size: Letter; margin: 0.5in; }
+
+:root {
+  --fg: #111;
+  --muted: #555;
+  --accent: #1a365d;
+  --font: "Helvetica Neue", Helvetica, Arial, sans-serif;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body { font-family: var(--font); color: var(--fg); font-size: 10.5pt; line-height: 1.35; }
+
+.resume { max-width: 7.5in; margin: 0 auto; padding: 0.25in 0; }
+
+h1 { font-size: 20pt; margin: 0 0 0.15rem; color: var(--accent); }
+h2 { font-size: 12pt; margin: 0.9rem 0 0.25rem; border-bottom: 1px solid #bbb; padding-bottom: 0.1rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--accent); }
+h3 { font-size: 11pt; margin: 0.3rem 0 0.05rem; }
+
+.profile .contact, .profile .links { margin: 0.1rem 0; color: var(--muted); font-size: 9.5pt; }
+.profile .links a { color: var(--muted); text-decoration: none; }
+
+.role { margin-bottom: 0.4rem; }
+.role .meta { margin: 0; color: var(--muted); font-size: 9.5pt; }
+.role .summary { margin: 0.15rem 0; font-style: italic; color: var(--muted); }
+.role ul, .skills ul { margin: 0.15rem 0 0.15rem 1.1rem; padding: 0; }
+.role li { margin-bottom: 0.1rem; }
+.skills ul { list-style: none; display: flex; flex-wrap: wrap; gap: 0.4rem; margin-left: 0; }
+.skills li { background: #f0f2f7; border-radius: 3px; padding: 0.05rem 0.4rem; font-size: 9.5pt; }

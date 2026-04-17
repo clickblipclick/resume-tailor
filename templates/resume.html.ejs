@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title><%= profile.name %> — Resume</title>
+<link rel="stylesheet" href="<%= cssHref %>" />
+</head>
+<body>
+<main itemscope itemtype="https://schema.org/Person" class="resume">
+  <header class="profile">
+    <h1 itemprop="name"><%= profile.name %></h1>
+    <p class="contact">
+      <span itemprop="email"><%= profile.email %></span>
+      <% if (profile.phone) { %> · <span itemprop="telephone"><%= profile.phone %></span><% } %>
+      <% if (profile.location) { %> · <span itemprop="address"><%= profile.location %></span><% } %>
+    </p>
+    <% if (profile.links && profile.links.length) { %>
+      <p class="links">
+        <% profile.links.forEach((l, i) => { %><a href="<%= l.href %>" itemprop="url"><%= l.label %></a><% if (i < profile.links.length - 1) { %> · <% } %><% }) %>
+      </p>
+    <% } %>
+  </header>
+
+  <% if (roles && roles.length) { %>
+  <section class="experience">
+    <h2>Experience</h2>
+    <% roles.forEach((role) => { %>
+      <article class="role" itemprop="hasOccupation" itemscope itemtype="https://schema.org/Role" data-role-id="<%= role.id %>">
+        <header>
+          <h3><span itemprop="roleName"><%= role.title %></span> · <span itemprop="affiliation"><%= role.company %></span></h3>
+          <p class="meta">
+            <time itemprop="startDate" datetime="<%= role.start %>"><%= role.start %></time>
+            —
+            <time itemprop="endDate" datetime="<%= role.end %>"><%= role.end %></time>
+            <% if (role.location) { %> · <%= role.location %><% } %>
+          </p>
+        </header>
+        <% if (role.summary) { %><p class="summary"><%= role.summary %></p><% } %>
+        <% if (role.bullets && role.bullets.length) { %>
+          <ul>
+            <% role.bullets.forEach((b) => { %>
+              <li data-bullet-id="<%= b.id %>"><%= b.text %></li>
+            <% }) %>
+          </ul>
+        <% } %>
+      </article>
+    <% }) %>
+  </section>
+  <% } %>
+
+  <% if (skills && skills.length) { %>
+  <section class="skills">
+    <h2>Skills</h2>
+    <ul>
+      <% skills.forEach((s) => { %>
+        <li itemprop="knowsAbout"><%= s.name %></li>
+      <% }) %>
+    </ul>
+  </section>
+  <% } %>
+
+  <% if (education && education.length) { %>
+  <section class="education">
+    <h2>Education</h2>
+    <% education.forEach((e) => { %>
+      <article itemprop="alumniOf" itemscope itemtype="https://schema.org/EducationalOrganization">
+        <h3><span itemprop="name"><%= e.school %></span></h3>
+        <p><%= e.degree %><% if (e.year) { %> · <%= e.year %><% } %></p>
+      </article>
+    <% }) %>
+  </section>
+  <% } %>
+</main>
+</body>
+</html>
