@@ -2,24 +2,33 @@
 import fs from "node:fs/promises";
 import path from "node:path";
 import ejs from "ejs";
-import { paths } from "./lib/paths.mjs";
+import { paths, templatePaths } from "./lib/paths.mjs";
 import { resolveResume } from "./lib/load-content.mjs";
+
+async function resolveTemplatePaths(templateName) {
+  const tp = templatePaths(templateName);
+  await fs.access(tp.dir);
+  return tp;
+}
 
 export async function renderResumeHtml({
   profilePath = paths.profile,
   masterPath = paths.master,
   selectionsPath,
+  template,
   cssHref,
   inlineCss = false,
 } = {}) {
   const resume = await resolveResume({ profilePath, masterPath, selectionsPath });
-  const template = await fs.readFile(paths.templateHtml, "utf8");
-  const html = ejs.render(template, {
+  const tplName = template ?? resume.template ?? "default";
+  const tp = await resolveTemplatePaths(tplName);
+  const tplSource = await fs.readFile(tp.html, "utf8");
+  const html = ejs.render(tplSource, {
     ...resume,
-    cssHref: cssHref ?? path.relative(path.dirname(paths.templateHtml), paths.templateCss),
-  }, { filename: paths.templateHtml });
+    cssHref: cssHref ?? path.relative(path.dirname(tp.html), tp.css),
+  }, { filename: tp.html });
   if (!inlineCss) return html;
-  const css = await fs.readFile(paths.templateCss, "utf8");
+  const css = await fs.readFile(tp.css, "utf8");
   return html.replace(/<link rel="stylesheet"[^>]*>/, `<style>${css}</style>`);
 }
 
@@ -32,7 +41,6 @@ if (import.meta.main) {
 
   const html = await renderResumeHtml({
     selectionsPath,
-    cssHref: out ? path.relative(path.dirname(path.resolve(out)), paths.templateCss) : undefined,
     inlineCss: Boolean(out),
   });
 

@@ -20,4 +20,25 @@ describe("renderResumeHtml", () => {
     expect(html).toContain('data-recognition-id="sample-award"');
     expect(html).toContain("Sample Award");
   });
+
+  test("accepts template option and renders with that template", async () => {
+    const html = await renderResumeHtml({
+      profilePath: path.join(fixturesDir, "minimal-profile.yaml"),
+      masterPath: path.join(fixturesDir, "minimal-master.yaml"),
+      selectionsPath: path.join(fixturesDir, "minimal-selections.yaml"),
+      template: "default",
+    });
+    expect(html).toContain("Test User");
+    expect(html).toContain('itemtype="https://schema.org/Person"');
+  });
+
+  test("throws when template directory does not exist", async () => {
+    await expect(
+      renderResumeHtml({
+        profilePath: path.join(fixturesDir, "minimal-profile.yaml"),
+        masterPath: path.join(fixturesDir, "minimal-master.yaml"),
+        template: "nonexistent",
+      })
+    ).rejects.toThrow(/nonexistent/);
+  });
 });
