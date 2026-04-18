@@ -3,17 +3,12 @@ import fs from "node:fs/promises";
 import path from "node:path";
 import { chromium } from "playwright";
 import { renderResumeHtml } from "./render.mjs";
-import { paths } from "./lib/paths.mjs";
 
-async function htmlToTaggedPdf(html, { cssPath } = {}) {
+async function htmlToTaggedPdf(html) {
   const browser = await chromium.launch();
   try {
     const page = await browser.newPage();
     await page.setContent(html, { waitUntil: "load" });
-    if (cssPath) {
-      const css = await fs.readFile(cssPath, "utf8");
-      await page.addStyleTag({ content: css });
-    }
     await page.emulateMedia({ media: "print" });
     await page.evaluate(() => document.fonts.ready);
     return await page.pdf({
@@ -31,9 +26,10 @@ export async function exportPdfBuffer({
   profilePath,
   masterPath,
   selectionsPath,
+  template,
 } = {}) {
-  const html = await renderResumeHtml({ profilePath, masterPath, selectionsPath });
-  return await htmlToTaggedPdf(html, { cssPath: paths.templateCss });
+  const html = await renderResumeHtml({ profilePath, masterPath, selectionsPath, template, inlineCss: true });
+  return await htmlToTaggedPdf(html);
 }
 
 if (import.meta.main) {
