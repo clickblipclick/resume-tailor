@@ -24,6 +24,8 @@ Then invoke the `ingest-resume-history` Claude skill to reconcile them into `con
 
 ```bash
 bun run tailor path/to/job-description.txt
+# or
+bun run tailor https://example.com/job-posting
 ```
 
 This creates `jobs/YYYY-MM-DD-<slug>/` with the JD and an empty `selections.yaml`. Invoke the `tailor-resume` Claude skill to fill in selections, iterate until the content fits, and export a tagged PDF.
@@ -39,8 +41,8 @@ Open `http://localhost:4173`. Pass a job slug to preview that tailored resume; o
 ## Direct commands
 
 - `bun run render [selections.yaml] [--out file.html]`
-- `bun run measure [selections.yaml] [--html file.html]` — reports `pages`, `max_pages`, `overflow_px`, `overflow_lines`
-- `bun run export [selections.yaml] [--out file.pdf]` — tagged PDF with `selections.yaml` embedded as an attachment
+- `bun run measure [selections.yaml] [--html file.html]` — reports `pages`, `max_pages`, `content_px`, `page_px`, `overflow_px`, `overflow_lines`
+- `bun run export [selections.yaml] [--out file.pdf]` — tagged PDF
 
 ## Page limit
 
@@ -57,9 +59,13 @@ The `measure` command uses this to calculate overflow, and the `tailor-resume` s
 - `templates/resume.html.ejs` controls structure and schema.org tagging.
 - `templates/resume.css` controls visual design.
 
+## A note on accuracy
+
+Claude helps draft and tailor your resume, but it can make mistakes — misrepresenting dates, inflating impact, or rewording bullets in ways that don't reflect what actually happened. Always proofread the final PDF yourself before sending it out.
+
 ## What lives in git
 
-Template, CSS, scripts, skills, example content, this README. Your actual `master.yaml`, `profile.yaml`, `jobs/*`, and `inbox/` are gitignored.
+Template, CSS, scripts, docs, example content, this README. Your actual `master.yaml`, `profile.yaml`, `jobs/*`, and `inbox/` are gitignored.
 
 ## Tests
 

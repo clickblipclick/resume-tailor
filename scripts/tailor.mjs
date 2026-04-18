@@ -18,10 +18,20 @@ async function main() {
   const slug = slugFlag >= 0 ? args[slugFlag + 1] : null;
 
   if (!jdFile) {
-    console.error("Usage: bun run tailor <path-to-jd.txt-or-md> [--slug company-role]");
+    console.error("Usage: bun run tailor <path-or-url> [--slug company-role]");
     process.exit(1);
   }
-  const jdText = await fs.readFile(jdFile, "utf8");
+  let jdText;
+  if (/^https?:\/\//i.test(jdFile)) {
+    const res = await fetch(jdFile);
+    if (!res.ok) {
+      console.error(`Failed to fetch ${jdFile}: ${res.status} ${res.statusText}`);
+      process.exit(1);
+    }
+    jdText = await res.text();
+  } else {
+    jdText = await fs.readFile(jdFile, "utf8");
+  }
 
   let finalSlug = slug;
   if (!finalSlug) {

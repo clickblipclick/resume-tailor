@@ -7,7 +7,11 @@ description: Use when tailoring a resume to a specific pasted job description. R
 
 ## When to use
 
-User has created `jobs/<slug>/job.md` (or asks you to scaffold one via `bun run tailor <jd-file>`) and wants to generate a tailored one-page PDF.
+User wants to generate a tailored one-page PDF for a job description.
+
+## Scaffolding
+
+If no `jobs/*-<slug>/` directory exists yet, **always scaffold via the script**: save the JD to a temp file and run `bun run tailor <temp-file> --slug <slug>`. Never create the job directory manually — the script adds a date prefix (`YYYY-MM-DD-<slug>`) that the rest of the workflow depends on.
 
 ## Hard rules
 
@@ -20,8 +24,9 @@ User has created `jobs/<slug>/job.md` (or asks you to scaffold one via `bun run 
 
 ### 1. Gather context
 
+- Identify the job directory (e.g. `jobs/2025-04-18-acme-sre/`). Use `ls jobs/` if needed.
 - Read `content/master.yaml` in full.
-- Read `jobs/<slug>/job.md` — the JD.
+- Read the `job.md` from the job directory.
 - List `jobs/archive/` and read any prior `job.md` + `selections.yaml` for roles/companies that look similar to the current JD. Use these only as framing reference, not as authoritative.
 
 ### 2. Propose initial selections
