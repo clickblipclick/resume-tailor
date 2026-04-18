@@ -3,7 +3,7 @@ import { chromium } from "playwright";
 import fs from "node:fs/promises";
 import yaml from "js-yaml";
 import { renderResumeHtml } from "./render.mjs";
-import { paths } from "./lib/paths.mjs";
+import { paths, templatePaths } from "./lib/paths.mjs";
 
 // Letter @ 96dpi minus 0.5in margins top/bottom = (11 - 1) * 96 = 960px of usable height.
 const PAGE_HEIGHT_PX = 960;
@@ -47,11 +47,13 @@ if (import.meta.main) {
     html = await renderResumeHtml({ selectionsPath });
   }
   let maxPages = 1;
+  let cssPath;
   const selectionsPath = args.find((a) => !a.startsWith("--"));
   if (selectionsPath) {
     const sel = yaml.load(await fs.readFile(selectionsPath, "utf8"));
     if (sel?.max_pages) maxPages = sel.max_pages;
+    if (sel?.template) cssPath = templatePaths(sel.template).css;
   }
-  const result = await measureHtml(html, { maxPages });
+  const result = await measureHtml(html, { cssPath, maxPages });
   console.log(JSON.stringify(result, null, 2));
 }
