@@ -3,7 +3,8 @@ import fs from "node:fs/promises";
 import path from "node:path";
 import chokidar from "chokidar";
 import { renderResumeHtml } from "./render.mjs";
-import { paths } from "./lib/paths.mjs";
+import yaml from "js-yaml";
+import { paths, templatePaths } from "./lib/paths.mjs";
 
 const PORT = Number(process.env.PORT ?? 4173);
 
@@ -16,6 +17,16 @@ const clients = new Set();
 
 function broadcastReload() {
   for (const c of clients) c.write(`event: reload\ndata: 1\n\n`);
+}
+
+async function currentTemplateCss() {
+  if (defaultSelectionsPath) {
+    try {
+      const sel = yaml.load(await fs.readFile(defaultSelectionsPath, "utf8"));
+      if (sel?.template) return templatePaths(sel.template).css;
+    } catch {}
+  }
+  return templatePaths("default").css;
 }
 
 async function handle(req) {
@@ -36,7 +47,8 @@ async function handle(req) {
     });
   }
   if (url.pathname === "/resume.css") {
-    const css = await fs.readFile(paths.templateCss, "utf8");
+    const cssPath = await currentTemplateCss();
+    const css = await fs.readFile(cssPath, "utf8");
     return new Response(css, { headers: { "Content-Type": "text/css" } });
   }
   // default: render current resume
