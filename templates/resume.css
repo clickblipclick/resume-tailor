@@ -127,20 +127,23 @@ a {
 }*/
 
 .skills {
-    column-count: 2;
-    column-gap: 12pt;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12pt;
+    align-items: start;
 }
 
-.skills > article {
+.skills-col {
+    display: flex;
+    flex-direction: column;
+    gap: 12pt;
+}
+
+.skills article {
     break-inside: avoid;
-    margin-bottom: 12pt;
 }
 
-.skills > article:last-child {
-    margin-bottom: 0;
-}
-
-.skills h3 {
+.skills h4 {
     font-weight: 600;
 }
 

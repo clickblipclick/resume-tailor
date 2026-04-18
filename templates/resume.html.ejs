@@ -10,6 +10,7 @@
 <link rel="stylesheet" href="<%= cssHref %>" />
 </head>
 <body>
+<% const nbhy = (s) => String(s == null ? "" : s).replace(/(\w)-(\w)/g, "$1\u2011$2"); %>
 <div class="page" itemscope itemtype="https://schema.org/Person">
   <header class="grid">
     <div class="info">
@@ -32,28 +33,37 @@
 
   <main class="grid">
     <% if (profile.summary) { %>
-    <section>
-      <h3>Summary</h3>
-      <article><p><%= profile.summary %></p></article>
+    <section aria-labelledby="section-summary">
+      <h3 id="section-summary">Summary</h3>
+      <article><p><%= nbhy(profile.summary) %></p></article>
     </section>
     <% } %>
 
-    <% if (roles && roles.length) { %>
-    <section>
-      <h3>Experience</h3>
+    <% if (roles && roles.length) {
+         const MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+         const formatDate = (d) => {
+           if (!d) return "";
+           if (/^present$/i.test(String(d))) return "Present";
+           const m = String(d).match(/^(\d{4})-(\d{2})/);
+           if (!m) return d;
+           return `${MONTHS[parseInt(m[2], 10) - 1]} ${m[1]}`;
+         };
+    %>
+    <section aria-labelledby="section-experience">
+      <h3 id="section-experience">Experience</h3>
       <% roles.forEach((role) => { %>
       <article class="experience" itemprop="hasOccupation" itemscope itemtype="https://schema.org/Role" data-role-id="<%= role.id %>">
         <header>
           <h4>
             <span><strong itemprop="affiliation"><%= role.company %></strong> • <span itemprop="roleName"><%= role.title %></span></span>
-            <span class="dates"><% if (role.location) { %><%= role.location %> • <% } %><time itemprop="startDate" datetime="<%= role.start %>"><%= role.start %></time> – <time itemprop="endDate" datetime="<%= role.end %>"><%= role.end %></time></span>
+            <span class="dates"><% if (role.location) { %><%= role.location %> • <% } %><time itemprop="startDate" datetime="<%= role.start %>"><%= formatDate(role.start) %></time> – <time itemprop="endDate" datetime="<%= role.end %>"><%= formatDate(role.end) %></time></span>
           </h4>
         </header>
         <% if (role.bullets && role.bullets.length) { %>
         <section>
           <ul>
             <% role.bullets.forEach((b) => { %>
-              <li data-bullet-id="<%= b.id %>"><%= b.text %></li>
+              <li data-bullet-id="<%= b.id %>"><%= nbhy(b.text) %></li>
             <% }) %>
           </ul>
         </section>
@@ -79,29 +89,44 @@
            if (!groups.has(key)) groups.set(key, []);
            groups.get(key).push(s);
          });
+         const groupEntries = [...groups].map(([label, list]) => ({ label, list, weight: 1 + list.length }));
+         const columns = [[], []];
+         const weights = [0, 0];
+         groupEntries.forEach((g) => {
+           const target = weights[0] <= weights[1] ? 0 : 1;
+           columns[target].push(g);
+           weights[target] += g.weight;
+         });
     %>
-    <section>
-      <h3>Skills</h3>
+    <section aria-labelledby="section-skills">
+      <h3 id="section-skills">Skills</h3>
       <div class="skills">
-        <% for (const [label, list] of groups) { %>
-        <article>
-          <h3><%= label %></h3>
-          <ul>
-            <% list.forEach((s) => { %><li itemprop="knowsAbout"><%= s.name %></li><% }) %>
-          </ul>
-        </article>
-        <% } %>
+        <% columns.forEach((col) => { %>
+        <div class="skills-col">
+          <% col.forEach(({ label, list }) => { %>
+          <article>
+            <h4><%= label %></h4>
+            <ul>
+              <% list.forEach((s, i) => {
+                   const lower = s.proper === false && i > 0;
+                   const display = lower ? s.name.charAt(0).toLowerCase() + s.name.slice(1) : s.name;
+              %><li itemprop="knowsAbout"><%= display %></li><% }) %>
+            </ul>
+          </article>
+          <% }) %>
+        </div>
+        <% }) %>
       </div>
     </section>
     <% } %>
 
     <% if (recognition && recognition.length) { %>
-    <section>
-      <h3>Recognition</h3>
+    <section aria-labelledby="section-recognition">
+      <h3 id="section-recognition">Recognition</h3>
       <div class="recognition">
         <% recognition.forEach((r) => { %>
         <article data-recognition-id="<%= r.id %>" itemprop="award">
-          <p><strong><%= r.title %></strong><% if (r.description) { %> — <%= r.description %><% } %><% if (r.year) { %>, <%= r.year %><% } %></p>
+          <p><strong><%= nbhy(r.title) %></strong><% if (r.description) { %> — <%= nbhy(r.description) %><% } %><% if (r.year) { %>, <%= r.year %><% } %></p>
         </article>
         <% }) %>
       </div>
@@ -109,8 +134,8 @@
     <% } %>
 
     <% if (education && education.length) { %>
-    <section>
-      <h3>Education</h3>
+    <section aria-labelledby="section-education">
+      <h3 id="section-education">Education</h3>
       <% education.forEach((e) => { %>
       <article itemprop="alumniOf" itemscope itemtype="https://schema.org/EducationalOrganization">
         <p><span itemprop="name"><%= e.school %></span> — <%= e.degree %><% if (e.year) { %> · <%= e.year %><% } %></p>

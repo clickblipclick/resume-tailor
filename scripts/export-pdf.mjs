@@ -2,7 +2,6 @@
 import fs from "node:fs/promises";
 import path from "node:path";
 import { chromium } from "playwright";
-import { PDFDocument } from "pdf-lib";
 import { renderResumeHtml } from "./render.mjs";
 import { paths } from "./lib/paths.mjs";
 
@@ -16,6 +15,7 @@ async function htmlToTaggedPdf(html, { cssPath } = {}) {
       await page.addStyleTag({ content: css });
     }
     await page.emulateMedia({ media: "print" });
+    await page.evaluate(() => document.fonts.ready);
     return await page.pdf({
       format: "Letter",
       printBackground: true,
@@ -27,27 +27,13 @@ async function htmlToTaggedPdf(html, { cssPath } = {}) {
   }
 }
 
-async function attachSelections(pdfBytes, selectionsPath) {
-  if (!selectionsPath) return pdfBytes;
-  const doc = await PDFDocument.load(pdfBytes);
-  const yamlBytes = await fs.readFile(selectionsPath);
-  await doc.attach(yamlBytes, "selections.yaml", {
-    mimeType: "application/x-yaml",
-    description: "Resume Tailor: YAML selections used to generate this PDF",
-    creationDate: new Date(),
-    modificationDate: new Date(),
-  });
-  return await doc.save({ useObjectStreams: false });
-}
-
 export async function exportPdfBuffer({
   profilePath,
   masterPath,
   selectionsPath,
 } = {}) {
   const html = await renderResumeHtml({ profilePath, masterPath, selectionsPath });
-  const pdfBytes = await htmlToTaggedPdf(html, { cssPath: paths.templateCss });
-  return await attachSelections(pdfBytes, selectionsPath);
+  return await htmlToTaggedPdf(html, { cssPath: paths.templateCss });
 }
 
 if (import.meta.main) {

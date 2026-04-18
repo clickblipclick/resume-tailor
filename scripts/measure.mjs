@@ -18,6 +18,7 @@ export async function measureHtml(html, { cssPath = paths.templateCss } = {}) {
       await page.addStyleTag({ content: css });
     }
     await page.emulateMedia({ media: "print" });
+    await page.evaluate(() => document.fonts.ready);
     const contentHeight = await page.evaluate(() => document.documentElement.scrollHeight);
     const overflow_px = Math.max(0, contentHeight - PAGE_HEIGHT_PX);
     return {
