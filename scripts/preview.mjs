@@ -7,6 +7,11 @@ import { paths } from "./lib/paths.mjs";
 
 const PORT = Number(process.env.PORT ?? 4173);
 
+const jobSlug = process.argv[2];
+const defaultSelectionsPath = jobSlug
+  ? path.join(paths.jobs, jobSlug, "selections.yaml")
+  : undefined;
+
 const clients = new Set();
 
 function broadcastReload() {
@@ -35,9 +40,10 @@ async function handle(req) {
     return new Response(css, { headers: { "Content-Type": "text/css" } });
   }
   // default: render current resume
-  const selectionsPath = url.searchParams.get("selections");
+  const selectionsParam = url.searchParams.get("selections");
+  const selectionsPath = selectionsParam ? path.resolve(selectionsParam) : defaultSelectionsPath;
   const html = await renderResumeHtml({
-    selectionsPath: selectionsPath ? path.resolve(selectionsPath) : undefined,
+    selectionsPath,
     cssHref: "/resume.css",
   });
   const injected = html.replace(
