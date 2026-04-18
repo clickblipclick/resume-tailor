@@ -44,7 +44,12 @@ Excluding:
 Rewording:
   - acme-reduced-latency: "Cut API p95 latency 60%"
     (original: "Improved API latency by 60%") — JD uses "p95" explicitly.
+
+Template:
+  - template: default — using the standard template unless the user requests otherwise.
 ```
+
+The proposed `selections.yaml` must include a `template` field (default: `"default"`).
 
 Wait for user approval. Apply approved changes to `jobs/<slug>/selections.yaml`.
 

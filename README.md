@@ -54,10 +54,28 @@ max_pages: 2
 
 The `measure` command uses this to calculate overflow, and the `tailor-resume` skill respects it during the fit loop.
 
+## Templates
+
+Each template is a directory under `templates/` containing `resume.html.ejs` and `resume.css`. The built-in template is `templates/default/`.
+
+To use a specific template for a job, set the `template` field in `selections.yaml`:
+
+```yaml
+template: default
+```
+
+To create a new template, copy an existing one and modify it:
+
+```bash
+cp -r templates/default templates/my-template
+```
+
 ## Customizing design
 
-- `templates/resume.html.ejs` controls structure and schema.org tagging.
-- `templates/resume.css` controls visual design.
+- `templates/default/resume.html.ejs` controls structure and schema.org tagging.
+- `templates/default/resume.css` controls visual design.
+
+Create additional templates under `templates/<name>/` with the same two files.
 
 ## A note on accuracy
 
