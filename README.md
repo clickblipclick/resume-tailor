@@ -1,6 +1,6 @@
 # Resume Tailor
 
-Tailor a YAML-driven resume to a specific job description, produce a one-page tagged PDF, and keep the whole workflow in a Claude skill. Your resume content stays in git; the output is machine-readable.
+Tailor a YAML-driven resume to a specific job description, produce a tagged PDF, and keep the whole workflow in a Claude skill. Your resume content stays in git; the output is machine-readable.
 
 ## Quick start
 
@@ -26,21 +26,31 @@ Then invoke the `ingest-resume-history` Claude skill to reconcile them into `con
 bun run tailor path/to/job-description.txt
 ```
 
-This creates `jobs/YYYY-MM-DD-<slug>/` with the JD and an empty `selections.yaml`. Invoke the `tailor-resume` Claude skill to fill in selections, iterate until the content fits one page, and export a tagged PDF.
+This creates `jobs/YYYY-MM-DD-<slug>/` with the JD and an empty `selections.yaml`. Invoke the `tailor-resume` Claude skill to fill in selections, iterate until the content fits, and export a tagged PDF.
 
 ## Live preview while editing
 
 ```bash
-bun run preview
+bun run preview [job-slug]
 ```
 
-Open `http://localhost:4173`. The page reloads when you edit YAML, templates, or selections.
+Open `http://localhost:4173`. Pass a job slug to preview that tailored resume; omit it to see the full master. The page reloads when you edit YAML, templates, or selections.
 
 ## Direct commands
 
 - `bun run render [selections.yaml] [--out file.html]`
-- `bun run measure [--html file.html]` — reports `pages`, `overflow_px`, `overflow_lines`
+- `bun run measure [selections.yaml] [--html file.html]` — reports `pages`, `max_pages`, `overflow_px`, `overflow_lines`
 - `bun run export [selections.yaml] [--out file.pdf]` — tagged PDF with `selections.yaml` embedded as an attachment
+
+## Page limit
+
+By default, resumes are constrained to one page. To allow a longer resume, add `max_pages` to your `selections.yaml`:
+
+```yaml
+max_pages: 2
+```
+
+The `measure` command uses this to calculate overflow, and the `tailor-resume` skill respects it during the fit loop.
 
 ## Customizing design
 

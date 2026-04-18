@@ -14,7 +14,7 @@ User has created `jobs/<slug>/job.md` (or asks you to scaffold one via `bun run 
 1. **Never apply a cut, override, or reordering without showing the user the specific change and the reason, and getting explicit approval.** Batch approval is fine ("looks good, proceed"); rejections can be specific ("all except 2 and 5").
 2. **Never skip the measure step.** Every selections change must be followed by `bun run render --out jobs/<slug>/resume.html` then `bun run measure --html jobs/<slug>/resume.html`.
 3. **Iteration cap: 5 fit-loop passes.** After the 5th, stop and ask the user for direction rather than thrashing.
-4. **One page only.** If `measure` reports `pages > 1`, do not export.
+4. **Page limit.** Default is 1 page. If the user sets `max_pages` in selections.yaml, respect that limit. If `measure` reports overflow (`overflow_px > 0`), do not export.
 
 ## Workflow
 
@@ -78,3 +78,4 @@ Commit the job folder on a branch named `job/<slug>` so iterations are traceable
 
 - Never edit `content/master.yaml` from this skill. Master is owner-curated. If the JD requires content that doesn't exist in master, raise it to the user explicitly — they decide whether to add to master or use a one-off override.
 - Bullet IDs are stable. Don't rename them.
+- Vary leading verbs across bullets. Avoid repeating the same initial verb within a role section. When writing overrides, check what verbs adjacent bullets already use.
