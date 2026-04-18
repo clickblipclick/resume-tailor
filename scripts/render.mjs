@@ -10,13 +10,17 @@ export async function renderResumeHtml({
   masterPath = paths.master,
   selectionsPath,
   cssHref,
+  inlineCss = false,
 } = {}) {
   const resume = await resolveResume({ profilePath, masterPath, selectionsPath });
   const template = await fs.readFile(paths.templateHtml, "utf8");
-  return ejs.render(template, {
+  const html = ejs.render(template, {
     ...resume,
     cssHref: cssHref ?? path.relative(path.dirname(paths.templateHtml), paths.templateCss),
   }, { filename: paths.templateHtml });
+  if (!inlineCss) return html;
+  const css = await fs.readFile(paths.templateCss, "utf8");
+  return html.replace(/<link rel="stylesheet"[^>]*>/, `<style>${css}</style>`);
 }
 
 // CLI: bun run render [selections.yaml] [--out path]
@@ -29,6 +33,7 @@ if (import.meta.main) {
   const html = await renderResumeHtml({
     selectionsPath,
     cssHref: out ? path.relative(path.dirname(path.resolve(out)), paths.templateCss) : undefined,
+    inlineCss: Boolean(out),
   });
 
   if (out) {

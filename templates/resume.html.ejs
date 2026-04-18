@@ -1,88 +1,124 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8" />
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title><%= profile.name %> — Resume</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="<%= cssHref %>" />
 </head>
 <body>
-<main itemscope itemtype="https://schema.org/Person" class="resume">
-  <header class="profile">
-    <h1 itemprop="name"><%= profile.name %></h1>
-    <p class="contact">
-      <span itemprop="email"><%= profile.email %></span>
-      <% if (profile.phone) { %> · <span itemprop="telephone"><%= profile.phone %></span><% } %>
-      <% if (profile.location) { %> · <span itemprop="address"><%= profile.location %></span><% } %>
-    </p>
-    <% if (profile.links && profile.links.length) { %>
-      <p class="links">
-        <% profile.links.forEach((l, i) => { %><a href="<%= l.href %>" itemprop="url"><%= l.label %></a><% if (i < profile.links.length - 1) { %> · <% } %><% }) %>
-      </p>
-    <% } %>
+<div class="page" itemscope itemtype="https://schema.org/Person">
+  <header class="grid">
+    <div class="info">
+      <h1 itemprop="name"><%= profile.name %></h1>
+      <% if (profile.headline) { %><h2 itemprop="jobTitle"><%= profile.headline %></h2><% } %>
+      <% if (profile.location) { %><p itemprop="address"><%= profile.location %></p><% } %>
+    </div>
+    <div class="contact">
+      <% if (profile.phone) { %>
+      <p><strong>Phone</strong> <a href="tel:<%= profile.phone.replace(/[^\d+]/g, '') %>" itemprop="telephone"><%= profile.phone %></a></p>
+      <% } %>
+      <% if (profile.email) { %>
+      <p><strong>Email</strong> <a href="mailto:<%= profile.email %>" itemprop="email"><%= profile.email %></a></p>
+      <% } %>
+      <% (profile.links || []).forEach((l) => { %>
+      <p><strong><%= l.label %></strong> <a href="<%= l.href %>" itemprop="url"><%= l.href.replace(/^https?:\/\//, '') %></a></p>
+      <% }) %>
+    </div>
   </header>
 
-  <% if (roles && roles.length) { %>
-  <section class="experience">
-    <h2>Experience</h2>
-    <% roles.forEach((role) => { %>
-      <article class="role" itemprop="hasOccupation" itemscope itemtype="https://schema.org/Role" data-role-id="<%= role.id %>">
+  <main class="grid">
+    <% if (profile.summary) { %>
+    <section>
+      <h3>Summary</h3>
+      <article><p><%= profile.summary %></p></article>
+    </section>
+    <% } %>
+
+    <% if (roles && roles.length) { %>
+    <section>
+      <h3>Experience</h3>
+      <% roles.forEach((role) => { %>
+      <article class="experience" itemprop="hasOccupation" itemscope itemtype="https://schema.org/Role" data-role-id="<%= role.id %>">
         <header>
-          <h3><span itemprop="roleName"><%= role.title %></span> · <span itemprop="affiliation"><%= role.company %></span></h3>
-          <p class="meta">
-            <time itemprop="startDate" datetime="<%= role.start %>"><%= role.start %></time>
-            —
-            <time itemprop="endDate" datetime="<%= role.end %>"><%= role.end %></time>
-            <% if (role.location) { %> · <%= role.location %><% } %>
-          </p>
+          <h4>
+            <span><strong itemprop="affiliation"><%= role.company %></strong> • <span itemprop="roleName"><%= role.title %></span></span>
+            <span class="dates"><% if (role.location) { %><%= role.location %> • <% } %><time itemprop="startDate" datetime="<%= role.start %>"><%= role.start %></time> – <time itemprop="endDate" datetime="<%= role.end %>"><%= role.end %></time></span>
+          </h4>
         </header>
-        <% if (role.summary) { %><p class="summary"><%= role.summary %></p><% } %>
         <% if (role.bullets && role.bullets.length) { %>
+        <section>
           <ul>
             <% role.bullets.forEach((b) => { %>
               <li data-bullet-id="<%= b.id %>"><%= b.text %></li>
             <% }) %>
           </ul>
+        </section>
         <% } %>
       </article>
-    <% }) %>
-  </section>
-  <% } %>
-
-  <% if (skills && skills.length) { %>
-  <section class="skills">
-    <h2>Skills</h2>
-    <ul>
-      <% skills.forEach((s) => { %>
-        <li itemprop="knowsAbout"><%= s.name %></li>
       <% }) %>
-    </ul>
-  </section>
-  <% } %>
+    </section>
+    <% } %>
 
-  <% if (recognition && recognition.length) { %>
-  <section class="recognition">
-    <h2>Recognition</h2>
-    <ul>
-      <% recognition.forEach((r) => { %>
-        <li data-recognition-id="<%= r.id %>" itemprop="award">
-          <strong><%= r.title %></strong><% if (r.description) { %> — <%= r.description %><% } %><% if (r.year) { %> · <%= r.year %><% } %>
-        </li>
-      <% }) %>
-    </ul>
-  </section>
-  <% } %>
+    <% if (skills && skills.length) {
+         const categoryLabels = {
+           frontend: "Frontend",
+           language: "Frontend",
+           backend: "Backend & Data",
+           data: "Backend & Data",
+           specialty: "Systems & Specialties",
+           tools: "Tools & Platforms",
+           infrastructure: "Infrastructure",
+         };
+         const groups = new Map();
+         skills.forEach((s) => {
+           const key = categoryLabels[s.category] || (s.category ? s.category.charAt(0).toUpperCase() + s.category.slice(1) : "Other");
+           if (!groups.has(key)) groups.set(key, []);
+           groups.get(key).push(s);
+         });
+    %>
+    <section>
+      <h3>Skills</h3>
+      <div class="skills">
+        <% for (const [label, list] of groups) { %>
+        <article>
+          <h3><%= label %></h3>
+          <ul>
+            <% list.forEach((s) => { %><li itemprop="knowsAbout"><%= s.name %></li><% }) %>
+          </ul>
+        </article>
+        <% } %>
+      </div>
+    </section>
+    <% } %>
 
-  <% if (education && education.length) { %>
-  <section class="education">
-    <h2>Education</h2>
-    <% education.forEach((e) => { %>
+    <% if (recognition && recognition.length) { %>
+    <section>
+      <h3>Recognition</h3>
+      <div class="recognition">
+        <% recognition.forEach((r) => { %>
+        <article data-recognition-id="<%= r.id %>" itemprop="award">
+          <p><strong><%= r.title %></strong><% if (r.description) { %> — <%= r.description %><% } %><% if (r.year) { %>, <%= r.year %><% } %></p>
+        </article>
+        <% }) %>
+      </div>
+    </section>
+    <% } %>
+
+    <% if (education && education.length) { %>
+    <section>
+      <h3>Education</h3>
+      <% education.forEach((e) => { %>
       <article itemprop="alumniOf" itemscope itemtype="https://schema.org/EducationalOrganization">
-        <h3><span itemprop="name"><%= e.school %></span></h3>
-        <p><%= e.degree %><% if (e.year) { %> · <%= e.year %><% } %></p>
+        <p><span itemprop="name"><%= e.school %></span> — <%= e.degree %><% if (e.year) { %> · <%= e.year %><% } %></p>
       </article>
-    <% }) %>
-  </section>
-  <% } %>
-</main>
+      <% }) %>
+    </section>
+    <% } %>
+  </main>
+</div>
 </body>
 </html>

@@ -2,16 +2,21 @@
 import { chromium } from "playwright";
 import fs from "node:fs/promises";
 import { renderResumeHtml } from "./render.mjs";
+import { paths } from "./lib/paths.mjs";
 
 // Letter @ 96dpi minus 0.5in margins top/bottom = (11 - 1) * 96 = 960px of usable height.
 const PAGE_HEIGHT_PX = 960;
 const LINE_HEIGHT_PX = 18; // approximate; used only for readable overflow_lines
 
-export async function measureHtml(html) {
+export async function measureHtml(html, { cssPath = paths.templateCss } = {}) {
   const browser = await chromium.launch();
   try {
     const page = await browser.newPage();
     await page.setContent(html, { waitUntil: "load" });
+    if (cssPath) {
+      const css = await fs.readFile(cssPath, "utf8");
+      await page.addStyleTag({ content: css });
+    }
     await page.emulateMedia({ media: "print" });
     const contentHeight = await page.evaluate(() => document.documentElement.scrollHeight);
     const overflow_px = Math.max(0, contentHeight - PAGE_HEIGHT_PX);

@@ -1,32 +1,182 @@
-@page { size: Letter; margin: 0.5in; }
-
-:root {
-  --fg: #111;
-  --muted: #555;
-  --accent: #1a365d;
-  --font: "Helvetica Neue", Helvetica, Arial, sans-serif;
+* {
+    box-sizing: border-box;
 }
 
-* { box-sizing: border-box; }
-html, body { margin: 0; padding: 0; }
-body { font-family: var(--font); color: var(--fg); font-size: 10.5pt; line-height: 1.35; }
+body {
+    margin: 0;
+    background: #eee;
+    font-family: "Inter", sans-serif;
+    font-optical-sizing: auto;
+    font-weight: normal;
+    font-size-adjust: 100%;
+    text-wrap: pretty;
+}
 
-.resume { max-width: 7.5in; margin: 0 auto; padding: 0.25in 0; }
+.page {
+    display: grid;
+    grid-auto-rows: max-content;
+    width: 8.5in;
+    height: auto;
+    margin: 20px auto;
+    background: white;
+    padding: 0.5in;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+    position: relative;
+    gap: 12pt;
+    font-size: 9pt;
+    line-height: 12pt;
+    color: #261e28;
+    background-image: linear-gradient(
+        to bottom,
+        rgba(0, 0, 0, 0.2) 1px,
+        transparent 1px
+    );
+    background-size: 100% 12pt;
+}
 
-h1 { font-size: 20pt; margin: 0 0 0.15rem; color: var(--accent); }
-h2 { font-size: 12pt; margin: 0.9rem 0 0.25rem; border-bottom: 1px solid #bbb; padding-bottom: 0.1rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--accent); }
-h3 { font-size: 11pt; margin: 0.3rem 0 0.05rem; }
+.grid {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    grid-template-rows: auto;
+    gap: 12pt;
+}
 
-.profile .contact, .profile .links { margin: 0.1rem 0; color: var(--muted); font-size: 9.5pt; }
-.profile .links a { color: var(--muted); text-decoration: none; }
+.grid > section {
+    display: grid;
+    grid-column: 1 / 7;
+    grid-template-columns: subgrid;
+}
 
-.role { margin-bottom: 0.4rem; }
-.role .meta { margin: 0; color: var(--muted); font-size: 9.5pt; }
-.role .summary { margin: 0.15rem 0; font-style: italic; color: var(--muted); }
-.role ul, .skills ul { margin: 0.15rem 0 0.15rem 1.1rem; padding: 0; }
-.role li { margin-bottom: 0.1rem; }
-.skills ul { list-style: none; display: flex; flex-wrap: wrap; gap: 0.4rem; margin-left: 0; }
-.skills li { background: #f0f2f7; border-radius: 3px; padding: 0.05rem 0.4rem; font-size: 9.5pt; }
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p,
+li {
+    margin: 0;
+    font-size: inherit;
+    font-weight: normal;
+}
 
-.recognition ul { margin: 0.15rem 0 0.15rem 1.1rem; padding: 0; }
-.recognition li { margin-bottom: 0.1rem; }
+strong {
+    font-weight: 600;
+}
+
+ul {
+    padding: 0;
+    margin: 0;
+}
+
+h1 {
+    font-size: 14pt;
+    font-weight: 600;
+    line-height: 13.35pt;
+}
+
+h2 {
+    font-weight: 600;
+}
+
+a {
+    color: inherit;
+    text-decoration: underline;
+}
+
+.info {
+    grid-column: 2/4;
+}
+
+.contact {
+    margin-top: 2pt;
+    grid-column: 4/6;
+}
+
+.grid > section > h3 {
+    grid-column: 1 / 1;
+    font-size: 12pt;
+    font-weight: 600;
+    line-height: 11.35pt;
+    text-align: right;
+    margin-top: -0.5pt;
+}
+
+.grid > section > article,
+.grid > section > div {
+    grid-column: 2 / 7;
+}
+
+.experience header h4 {
+    font-size: 10pt;
+    display: flex;
+    justify-content: space-between;
+    font-weight: 300;
+}
+
+.experience header h4 .dates {
+    color: #5d5161;
+}
+
+.experience + .experience {
+    margin-top: 12pt;
+}
+
+/*.experience ul {
+    padding-left: 1.1rem;
+}*/
+
+.skills {
+    column-count: 2;
+    column-gap: 12pt;
+}
+
+.skills > article {
+    break-inside: avoid;
+    margin-bottom: 12pt;
+}
+
+.skills > article:last-child {
+    margin-bottom: 0;
+}
+
+.skills h3 {
+    font-weight: 600;
+}
+
+.skills ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.skills li {
+    display: inline;
+}
+.skills li::after {
+    content: ", ";
+}
+.skills li:last-child::after {
+    content: "";
+}
+
+@page {
+    size: Letter;
+    margin: 0.5in;
+}
+
+@media print {
+    body {
+        background: none;
+    }
+
+    .page {
+        margin: 0;
+        box-shadow: none;
+        width: 7.5in;
+        height: auto;
+        background-image: none;
+        padding: 0;
+        page-break-after: always;
+    }
+}
