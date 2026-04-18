@@ -25,6 +25,7 @@ export async function resolveResume({
       skills: master.skills ?? [],
       education: master.education ?? [],
       recognition: master.recognition ?? [],
+      template: undefined,
     };
   }
 
@@ -51,5 +52,5 @@ export async function resolveResume({
     ? (master.recognition ?? []).filter((r) => selections.recognition_include.includes(r.id))
     : master.recognition ?? [];
 
-  return { profile, roles, skills, education: master.education ?? [], recognition };
+  return { profile, roles, skills, education: master.education ?? [], recognition, template: selections.template };
 }

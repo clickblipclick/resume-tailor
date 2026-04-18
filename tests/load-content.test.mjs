@@ -49,6 +49,24 @@ describe("resolveResume", () => {
     expect(resume.roles[0].bullets[0].text).toBe("Led migration of 40M records");
   });
 
+  test("passes template field through from selections", async () => {
+    const resume = await resolveResume({
+      profilePath: path.join(fixturesDir, "minimal-profile.yaml"),
+      masterPath: path.join(fixturesDir, "minimal-master.yaml"),
+      selectionsPath: path.join(fixturesDir, "selections-with-template.yaml"),
+    });
+    expect(resume.template).toBe("default");
+  });
+
+  test("template is undefined when not in selections", async () => {
+    const resume = await resolveResume({
+      profilePath: path.join(fixturesDir, "minimal-profile.yaml"),
+      masterPath: path.join(fixturesDir, "minimal-master.yaml"),
+      selectionsPath: path.join(fixturesDir, "minimal-selections.yaml"),
+    });
+    expect(resume.template).toBeUndefined();
+  });
+
   test("throws on unknown bullet id in selections", async () => {
     await expect(
       resolveResume({
