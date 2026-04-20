@@ -6,6 +6,8 @@
     "preview": "bun run scripts/preview.mjs",
     "render":  "bun run scripts/render.mjs",
     "export":  "bun run scripts/export-pdf.mjs",
+    "export-typst": "bun run scripts/export-typst.mjs",
+    "measure-typst": "bun run scripts/measure-typst.mjs",
     "measure": "bun run scripts/measure.mjs",
     "tailor":  "bun run scripts/tailor.mjs",
     "ingest":  "bun run scripts/ingest.mjs",
