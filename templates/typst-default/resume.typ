@@ -35,7 +35,7 @@
   fill: rgb("#261e28"),
 )
 
-#set par(leading: 3pt) // 9pt text + 3pt leading = 12pt line height
+#set par(leading: 2.5pt)
 
 // Disable paragraph indent
 #set par(first-line-indent: 0pt)
@@ -96,19 +96,19 @@
   ),
 )
 
-#v(12pt)
+#v(8pt)
 
 // Summary
 #if profile.at("summary", default: none) != none {
   section-grid("Summary", profile.at("summary"))
-  v(12pt)
+  v(7pt)
 }
 
 // Experience
 #if roles.len() > 0 {
   section-grid("Experience", {
     for (i, role) in roles.enumerate() {
-      if i > 0 { v(12pt) }
+      if i > 0 { v(7pt) }
       // Header line: company + title on left, dates on right
       let left-part = [*#role.at("company")* • #role.at("title")]
       let location-part = if role.at("location", default: none) != none { role.at("location") + " • " } else { "" }
@@ -133,7 +133,7 @@
       }
     }
   })
-  v(12pt)
+  v(7pt)
 }
 
 // Skills
@@ -172,7 +172,7 @@
 
     let render-col(col) = {
       for (i, g) in col.enumerate() {
-        if i > 0 { v(12pt) }
+        if i > 0 { v(9pt) }
         text(weight: 600, g.at("label"))
         linebreak()
         let items = g.at("list")
@@ -195,7 +195,7 @@
         render-col(col-b),
       )
     })
-    v(12pt)
+    v(7pt)
   }
 }
 
@@ -215,7 +215,7 @@
       linebreak()
     }
   })
-  v(12pt)
+  v(7pt)
 }
 
 // Education
