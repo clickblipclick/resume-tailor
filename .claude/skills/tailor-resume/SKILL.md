@@ -7,7 +7,7 @@ description: Use when tailoring a resume to a specific pasted job description. R
 
 ## When to use
 
-User wants to generate a tailored one-page PDF for a job description.
+User wants to generate a tailored, page-limited PDF for a job description.
 
 ## Scaffolding
 
@@ -16,7 +16,7 @@ If no `jobs/*-<slug>/` directory exists yet, **always scaffold via the script**:
 ## Hard rules
 
 1. **Never apply a cut, override, or reordering without showing the user the specific change and the reason, and getting explicit approval.** Batch approval is fine ("looks good, proceed"); rejections can be specific ("all except 2 and 5").
-2. **Never skip the measure step.** Every selections change must be followed by `bun run render --out jobs/<slug>/resume.html` then `bun run measure --html jobs/<slug>/resume.html`.
+2. **Never skip the measure step.** Every selections change must be followed by `bun run render --out jobs/<slug>/resume.html <path-to-selections.yaml>` then `bun run measure <path-to-selections.yaml>`.
 3. **Iteration cap: 5 fit-loop passes.** After the 5th, stop and ask the user for direction rather than thrashing.
 4. **Page limit.** Default is 1 page. If the user sets `max_pages` in selections.yaml, respect that limit. If `measure` reports overflow (`overflow_px > 0`), do not export.
 
@@ -27,6 +27,8 @@ If no `jobs/*-<slug>/` directory exists yet, **always scaffold via the script**:
 - Identify the job directory (e.g. `jobs/2025-04-18-acme-sre/`). Use `ls jobs/` if needed.
 - Read `content/master.yaml` in full.
 - Read the `job.md` from the job directory.
+- Consider the `job.md` and `content/master.yaml` as if you were a hiring manager for the given role. Consider what master bullets would be most attractive for that role. Listen to the user but push back if you think they are making a mistake or an incorrect judgment. Ultimately, they are in control.
+- For skills, err toward including more even if it's not explicitly applicable for the role.
 - List `jobs/archive/` and read any prior `job.md` + `selections.yaml` for roles/companies that look similar to the current JD. Use these only as framing reference, not as authoritative.
 
 ### 2. Propose initial selections
@@ -51,6 +53,8 @@ Template:
 
 The proposed `selections.yaml` must include a `template` field (default: `"default"`).
 
+Always propose `profile_overrides` with a tailored `headline` and `summary` for the JD. The headline should match the JD's role title (or a close generalization). The summary should be rewritten to emphasize the skills, technologies, and themes the JD prioritizes, while staying truthful to the candidate's experience. Ensure the headline and summary's opening are consistent (e.g. both say "Senior Software Engineer", not one "Frontend" and one "Software").
+
 Wait for user approval. Apply approved changes to `jobs/<slug>/selections.yaml`.
 
 ### 3. Render + measure
@@ -58,14 +62,14 @@ Wait for user approval. Apply approved changes to `jobs/<slug>/selections.yaml`.
 Run:
 ```
 bun run render --out jobs/<slug>/resume.html <path-to-selections.yaml>
-bun run measure --html jobs/<slug>/resume.html
+bun run measure <path-to-selections.yaml>
 ```
 
 Report the measure JSON back to the user.
 
 ### 4. If overflowing, propose cuts
 
-If `pages > 1`:
+If `pages > max_pages`:
 - Identify candidate cuts sized to the reported `overflow_lines`.
 - Present each as diff-with-reasoning (what you'd drop or shorten, and why this bullet is least critical given the JD).
 - Wait for approval.
@@ -75,14 +79,10 @@ After 5 iterations with no fit, stop and ask the user whether to: (a) relax a co
 
 ### 5. Export
 
-When `pages <= 1`:
+When `pages <= max_pages`:
 ```
 bun run export --out jobs/<slug>/resume.pdf <path-to-selections.yaml>
 ```
-
-### 6. Commit
-
-Commit the job folder on a branch named `job/<slug>` so iterations are traceable.
 
 ## Editing discipline
 

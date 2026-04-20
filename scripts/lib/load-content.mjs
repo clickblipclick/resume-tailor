@@ -44,13 +44,37 @@ export async function resolveResume({
     roles.push({ ...role, bullets });
   }
 
-  const skills = selections.skills_include
-    ? (master.skills ?? []).filter((s) => selections.skills_include.includes(s.name))
-    : master.skills ?? [];
+  const masterSkillsByName = Object.fromEntries((master.skills ?? []).map((s) => [s.name, s]));
+
+  let skills;
+  let skillGroups;
+  if (selections.skill_categories) {
+    skillGroups = selections.skill_categories.map((cat) => ({
+      label: cat.label,
+      list: cat.skills.map((name) => {
+        const s = masterSkillsByName[name];
+        if (!s) throw new Error(`skill_categories references unknown skill: ${name}`);
+        return s;
+      }),
+    }));
+    skills = skillGroups.flatMap((g) => g.list);
+  } else if (selections.skills_include) {
+    skills = (master.skills ?? []).filter((s) => selections.skills_include.includes(s.name));
+    skillGroups = null;
+  } else {
+    skills = master.skills ?? [];
+    skillGroups = null;
+  }
 
   const recognition = selections.recognition_include
     ? (master.recognition ?? []).filter((r) => selections.recognition_include.includes(r.id))
     : master.recognition ?? [];
 
-  return { profile, roles, skills, education: master.education ?? [], recognition, template: selections.template };
+  const finalProfile = selections.profile_overrides
+    ? { ...profile, ...selections.profile_overrides }
+    : profile;
+
+  const categoryLabels = { ...master.category_labels, ...selections.category_labels };
+
+  return { profile: finalProfile, roles, skills, skillGroups, categoryLabels, education: master.education ?? [], recognition, template: selections.template };
 }

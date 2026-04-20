@@ -74,28 +74,25 @@
     <% } %>
 
     <% if (skills && skills.length) {
-         const categoryLabels = {
-           frontend: "Frontend",
-           language: "Frontend",
-           backend: "Backend & Data",
-           data: "Backend & Data",
-           specialty: "Systems & Specialties",
-           tools: "Tools & Platforms",
-           infrastructure: "Infrastructure",
-         };
-         const groups = new Map();
-         skills.forEach((s) => {
-           const key = categoryLabels[s.category] || (s.category ? s.category.charAt(0).toUpperCase() + s.category.slice(1) : "Other");
-           if (!groups.has(key)) groups.set(key, []);
-           groups.get(key).push(s);
-         });
-         const groupEntries = [...groups].map(([label, list]) => ({ label, list, weight: 1 + list.length }));
+         let groupEntries;
+         if (typeof skillGroups !== "undefined" && skillGroups) {
+           groupEntries = skillGroups;
+         } else {
+           const labels = (typeof categoryLabels !== "undefined" && categoryLabels) || {};
+           const groups = new Map();
+           skills.forEach((s) => {
+             const key = labels[s.category] || (s.category ? s.category.charAt(0).toUpperCase() + s.category.slice(1) : "Other");
+             if (!groups.has(key)) groups.set(key, []);
+             groups.get(key).push(s);
+           });
+           groupEntries = [...groups].map(([label, list]) => ({ label, list }));
+         }
          const columns = [[], []];
          const weights = [0, 0];
          groupEntries.forEach((g) => {
            const target = weights[0] <= weights[1] ? 0 : 1;
            columns[target].push(g);
-           weights[target] += g.weight;
+           weights[target] += 1 + g.list.length;
          });
     %>
     <section aria-labelledby="section-skills">
