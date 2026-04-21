@@ -51,7 +51,8 @@ body {
 .grid > section {
     display: grid;
     grid-column: 1 / 7;
-    grid-template-columns: subgrid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: var(--baseline);
     break-inside: avoid;
 }
 
