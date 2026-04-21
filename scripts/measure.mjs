@@ -5,8 +5,6 @@ import path from "node:path";
 import { spawn } from "node:child_process";
 import yaml from "js-yaml";
 import { renderResumeHtml } from "./render.mjs";
-import { paths, templatePaths } from "./lib/paths.mjs";
-
 const here = path.dirname(new URL(import.meta.url).pathname);
 const MEASURE_PY = path.join(here, "lib", "measure-weasyprint.py");
 
