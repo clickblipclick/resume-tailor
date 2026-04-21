@@ -1,24 +1,35 @@
 #!/usr/bin/env bun
 import fs from "node:fs/promises";
+import os from "node:os";
 import path from "node:path";
-import { chromium } from "playwright";
+import { spawn } from "node:child_process";
 import { renderResumeHtml } from "./render.mjs";
 
-async function htmlToTaggedPdf(html) {
-  const browser = await chromium.launch();
+function runWeasyprint(htmlPath, pdfPath) {
+  return new Promise((resolve, reject) => {
+    const proc = spawn("weasyprint", [htmlPath, pdfPath], { stdio: "pipe" });
+    let stderr = "";
+    proc.stderr.on("data", (d) => (stderr += d));
+    proc.on("close", (code) =>
+      code === 0 ? resolve() : reject(new Error(`weasyprint exit ${code}: ${stderr}`))
+    );
+  });
+}
+
+async function htmlToPdf(html) {
+  const offlineHtml = html
+    .replace(/<link[^>]+fonts\.googleapis\.com[^>]*>/g, "")
+    .replace(/<link[^>]+fonts\.gstatic\.com[^>]*>/g, "");
+
+  const tmpDir = await fs.mkdtemp(path.join(os.tmpdir(), "resume-export-"));
+  const htmlPath = path.join(tmpDir, "resume.html");
+  const pdfPath = path.join(tmpDir, "resume.pdf");
   try {
-    const page = await browser.newPage();
-    await page.setContent(html, { waitUntil: "load" });
-    await page.emulateMedia({ media: "print" });
-    await page.evaluate(() => document.fonts.ready);
-    return await page.pdf({
-      format: "Letter",
-      printBackground: true,
-      tagged: true,
-      margin: { top: "0.5in", bottom: "0.5in", left: "0.5in", right: "0.5in" },
-    });
+    await fs.writeFile(htmlPath, offlineHtml);
+    await runWeasyprint(htmlPath, pdfPath);
+    return await fs.readFile(pdfPath);
   } finally {
-    await browser.close();
+    await fs.rm(tmpDir, { recursive: true });
   }
 }
 
@@ -29,7 +40,7 @@ export async function exportPdfBuffer({
   template,
 } = {}) {
   const html = await renderResumeHtml({ profilePath, masterPath, selectionsPath, template, inlineCss: true });
-  return await htmlToTaggedPdf(html);
+  return await htmlToPdf(html);
 }
 
 if (import.meta.main) {
