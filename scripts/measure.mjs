@@ -2,7 +2,7 @@
 import fs from "node:fs/promises";
 import yaml from "js-yaml";
 import { PDFDocument } from "pdf-lib";
-import { renderTypstPdf } from "./render-typst.mjs";
+import { renderTypstPdf } from "./render.mjs";
 import { paths } from "./lib/paths.mjs";
 
 // Letter page usable height: (11in - 1in margins) * 96dpi = 960px

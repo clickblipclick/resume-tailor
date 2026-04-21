@@ -1,7 +1,7 @@
 #!/usr/bin/env bun
 import fs from "node:fs/promises";
 import path from "node:path";
-import { renderTypstPdf } from "./render-typst.mjs";
+import { renderTypstPdf } from "./render.mjs";
 
 if (import.meta.main) {
   const args = process.argv.slice(2);

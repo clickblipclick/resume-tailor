@@ -1,5 +1,5 @@
 import { describe, test, expect } from "bun:test";
-import { measureTypst } from "../scripts/measure-typst.mjs";
+import { measureTypst } from "../scripts/measure.mjs";
 import path from "node:path";
 
 const fixturesDir = new URL("./fixtures/", import.meta.url).pathname;

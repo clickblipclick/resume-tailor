@@ -1,5 +1,5 @@
 import { describe, test, expect } from "bun:test";
-import { renderTypstPdf } from "../scripts/render-typst.mjs";
+import { renderTypstPdf } from "../scripts/render.mjs";
 import path from "node:path";
 
 const fixturesDir = new URL("./fixtures/", import.meta.url).pathname;
