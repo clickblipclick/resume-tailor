@@ -3,11 +3,8 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "preview": "bun run scripts/preview.mjs",
     "render":  "bun run scripts/render.mjs",
-    "export":  "bun run scripts/export-pdf.mjs",
-    "export-typst": "bun run scripts/export-typst.mjs",
-    "measure-typst": "bun run scripts/measure-typst.mjs",
+    "export":  "bun run scripts/export.mjs",
     "measure": "bun run scripts/measure.mjs",
     "tailor":  "bun run scripts/tailor.mjs",
     "ingest":  "bun run scripts/ingest.mjs",
@@ -15,10 +12,8 @@
     "test":    "bun test"
   },
   "dependencies": {
-    "ejs": "^3.1.10",
     "js-yaml": "^4.1.0",
     "pdf-lib": "^1.17.1",
-    "pdf-parse": "^1.1.1",
-    "chokidar": "^3.6.0"
+    "pdf-parse": "^1.1.1"
   }
 }

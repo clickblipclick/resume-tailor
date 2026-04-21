@@ -9,8 +9,8 @@ import { resolveResume } from "./lib/load-content.mjs";
 
 const execFileAsync = promisify(execFile);
 
-const TEMPLATE_PATH = path.join(paths.root, "templates", "default", "resume.typ");
-const FONT_PATH = path.join(paths.root, "templates", "default", "fonts");
+const TEMPLATE_PATH = paths.templateTyp;
+const FONT_PATH = paths.templateFonts;
 
 export async function renderTypstPdf({
   profilePath = paths.profile,

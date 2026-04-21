@@ -12,15 +12,6 @@ export const paths = {
   inbox: path.join(repoRoot, "inbox"),
   master: path.join(repoRoot, "content", "master.yaml"),
   profile: path.join(repoRoot, "content", "profile.yaml"),
-  templateHtml: path.join(repoRoot, "templates", "default", "resume.html.ejs"),
-  templateCss: path.join(repoRoot, "templates", "default", "resume.css"),
+  templateTyp: path.join(repoRoot, "templates", "default", "resume.typ"),
+  templateFonts: path.join(repoRoot, "templates", "default", "fonts"),
 };
-
-export function templatePaths(name = "default") {
-  const dir = path.join(repoRoot, "templates", name);
-  return {
-    dir,
-    html: path.join(dir, "resume.html.ejs"),
-    css: path.join(dir, "resume.css"),
-  };
-}
