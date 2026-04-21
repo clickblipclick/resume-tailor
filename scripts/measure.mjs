@@ -1,38 +1,46 @@
 #!/usr/bin/env bun
-import { chromium } from "playwright";
 import fs from "node:fs/promises";
+import os from "node:os";
+import path from "node:path";
+import { spawn } from "node:child_process";
 import yaml from "js-yaml";
 import { renderResumeHtml } from "./render.mjs";
 import { paths, templatePaths } from "./lib/paths.mjs";
 
-// Letter @ 96dpi minus 0.5in margins top/bottom = (11 - 1) * 96 = 960px of usable height.
-const PAGE_HEIGHT_PX = 960;
-const LINE_HEIGHT_PX = 18; // approximate; used only for readable overflow_lines
+const here = path.dirname(new URL(import.meta.url).pathname);
+const MEASURE_PY = path.join(here, "lib", "measure-weasyprint.py");
 
-export async function measureHtml(html, { cssPath = paths.templateCss, maxPages = 1 } = {}) {
-  const browser = await chromium.launch();
+function runMeasure(htmlPath, maxPages) {
+  return new Promise((resolve, reject) => {
+    const proc = spawn(MEASURE_PY, [htmlPath, "--max-pages", String(maxPages)], {
+      stdio: ["ignore", "pipe", "pipe"],
+    });
+    let stdout = "";
+    let stderr = "";
+    proc.stdout.on("data", (d) => (stdout += d));
+    proc.stderr.on("data", (d) => (stderr += d));
+    proc.on("close", (code) => {
+      if (code !== 0) return reject(new Error(`measure-weasyprint.py exit ${code}: ${stderr}`));
+      try {
+        resolve(JSON.parse(stdout));
+      } catch (e) {
+        reject(new Error(`Failed to parse measure output: ${stdout}`));
+      }
+    });
+  });
+}
+
+export async function measureHtml(html, { maxPages = 1 } = {}) {
+  const offlineHtml = html
+    .replace(/<link[^>]+fonts\.googleapis\.com[^>]*>/g, "")
+    .replace(/<link[^>]+fonts\.gstatic\.com[^>]*>/g, "");
+  const tmpDir = await fs.mkdtemp(path.join(os.tmpdir(), "resume-measure-"));
+  const htmlPath = path.join(tmpDir, "measure.html");
   try {
-    const page = await browser.newPage();
-    await page.setContent(html, { waitUntil: "load" });
-    if (cssPath) {
-      const css = await fs.readFile(cssPath, "utf8");
-      await page.addStyleTag({ content: css });
-    }
-    await page.emulateMedia({ media: "print" });
-    await page.evaluate(() => document.fonts.ready);
-    const contentHeight = await page.evaluate(() => document.documentElement.scrollHeight);
-    const maxHeight = PAGE_HEIGHT_PX * maxPages;
-    const overflow_px = Math.max(0, contentHeight - maxHeight);
-    return {
-      pages: contentHeight / PAGE_HEIGHT_PX,
-      max_pages: maxPages,
-      content_px: contentHeight,
-      page_px: PAGE_HEIGHT_PX,
-      overflow_px,
-      overflow_lines: Math.ceil(overflow_px / LINE_HEIGHT_PX),
-    };
+    await fs.writeFile(htmlPath, offlineHtml);
+    return await runMeasure(htmlPath, maxPages);
   } finally {
-    await browser.close();
+    await fs.rm(tmpDir, { recursive: true });
   }
 }
 
@@ -47,13 +55,11 @@ if (import.meta.main) {
     html = await renderResumeHtml({ selectionsPath });
   }
   let maxPages = 1;
-  let cssPath;
   const selectionsPath = args.find((a) => !a.startsWith("--"));
   if (selectionsPath) {
     const sel = yaml.load(await fs.readFile(selectionsPath, "utf8"));
     if (sel?.max_pages) maxPages = sel.max_pages;
-    if (sel?.template) cssPath = templatePaths(sel.template).css;
   }
-  const result = await measureHtml(html, { cssPath, maxPages });
+  const result = await measureHtml(html, { maxPages });
   console.log(JSON.stringify(result, null, 2));
 }
