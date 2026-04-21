@@ -3,6 +3,7 @@
     --page-margin-x: 0.5in;
     --page-margin-y: 0.5in;
     --page-margin: var(--page-margin-y) var(--page-margin-x);
+    --label-width: calc(100% / 6);
 }
 
 * {
@@ -20,8 +21,8 @@ body {
 }
 
 .page {
-    display: grid;
-    grid-auto-rows: max-content;
+    display: flex;
+    flex-direction: column;
     width: 8.5in;
     height: auto;
     margin: 20px auto;
@@ -33,25 +34,17 @@ body {
     font-size: calc(var(--baseline) * 0.75);
     line-height: var(--baseline);
     color: #261e28;
-    /*background-image: linear-gradient(
-        to bottom,
-        rgba(0, 0, 0, 0.2) 1px,
-        transparent 1px
-    );
-    background-size: 100% 12pt;*/
 }
 
 .grid {
-    display: grid;
-    grid-template-columns: repeat(6, 1fr);
-    grid-template-rows: auto;
+    display: flex;
+    flex-wrap: wrap;
     gap: var(--baseline);
 }
 
 .grid > section {
-    display: grid;
-    grid-column: 1 / 7;
-    grid-template-columns: repeat(6, 1fr);
+    display: flex;
+    width: 100%;
     gap: var(--baseline);
     break-inside: avoid;
 }
@@ -94,7 +87,7 @@ a {
 }
 
 .info {
-    grid-column: 2/4;
+    flex: 1;
 }
 
 .info h1 {
@@ -103,11 +96,12 @@ a {
 
 .contact {
     margin-top: 2pt;
-    grid-column: 4/6;
+    flex: 1;
 }
 
 .grid > section > h3 {
-    grid-column: 1 / 1;
+    width: var(--label-width);
+    flex-shrink: 0;
     font-size: var(--baseline);
     font-weight: 600;
     line-height: 11.35pt;
@@ -117,7 +111,8 @@ a {
 
 .grid > section > article,
 .grid > section > div {
-    grid-column: 2 / 7;
+    flex: 1;
+    min-width: 0;
 }
 
 .experience header h4 {
@@ -136,13 +131,13 @@ a {
 }
 
 .skills {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
+    display: flex;
     gap: var(--baseline);
     align-items: start;
 }
 
 .skills-col {
+    flex: 1;
     display: flex;
     flex-direction: column;
     gap: var(--baseline);
