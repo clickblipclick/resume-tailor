@@ -61,7 +61,6 @@ Wait for user approval. Apply approved changes to `jobs/<slug>/selections.yaml`.
 
 Run:
 ```
-bun run render --out jobs/<slug>/resume.html <path-to-selections.yaml>
 bun run measure <path-to-selections.yaml>
 ```
 
@@ -75,13 +74,13 @@ If `pages > max_pages`:
 - Wait for approval.
 - Apply approved changes; return to step 3.
 
-After 5 iterations with no fit, stop and ask the user whether to: (a) relax a constraint, (b) manually edit, or (c) adjust the template/CSS.
+After 5 iterations with no fit, stop and ask the user whether to: (a) relax a constraint, (b) manually edit, or (c) adjust the template.
 
 ### 5. Export
 
 When `pages <= max_pages`:
 ```
-bun run export --out jobs/<slug>/resume.pdf <path-to-selections.yaml>
+bun run export <path-to-selections.yaml> --out jobs/<slug>/resume.pdf
 ```
 
 ## Editing discipline
