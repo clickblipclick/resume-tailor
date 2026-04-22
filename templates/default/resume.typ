@@ -42,16 +42,15 @@
 #let grid-margin-y = 39pt
 #let grid-margin-x = 0.5in
 
-#if page-height-input == "auto" {
-  // Auto mode (for measuring): no gridlock, just basic setup
-  set page(width: 8.5in, height: auto, margin: (x: grid-margin-x, y: grid-margin-y))
-  set text(font: "Inter", size: body-size, fill: rgb("#261e28"))
-  set par(leading: leading, first-line-indent: 0pt)
-  set block(spacing: leading)
-}
-
 #show: it => {
-  if page-height-input != "auto" {
+  if page-height-input == "auto" {
+    // Auto mode (for measuring): no gridlock, just basic setup
+    set page(width: 8.5in, height: auto, margin: (x: grid-margin-x, y: grid-margin-y))
+    set text(font: "Inter", size: body-size, fill: rgb("#261e28"))
+    set par(leading: leading, first-line-indent: 0pt)
+    set block(spacing: leading)
+    it
+  } else {
     show: gridlock.with(
       paper: "us-letter",
       margin: (y: grid-margin-y, x: grid-margin-x),
@@ -84,8 +83,6 @@
     } else {
       it
     }
-  } else {
-    it
   }
 }
 
@@ -150,6 +147,7 @@
 )
 
 // --- Summary ---
+#v(baseline)
 #if profile.at("summary", default: none) != none {
   section-grid("Summary", profile.at("summary"))
   v(baseline)
@@ -167,7 +165,7 @@
       )
       grid(
         columns: (1fr, auto),
-        text(weight: 300, left-part), text(weight: 300, fill: rgb("#5d5161"), dates),
+        text(size: 10pt, weight: 300, left-part), text(size: 10pt, weight: 300, fill: rgb("#5d5161"), dates),
       )
       let bullets = role.at("bullets", default: ())
       if bullets.len() > 0 {

@@ -15,26 +15,36 @@ export async function measureTypst({
   selectionsPath,
   maxPages = 1,
 } = {}) {
+  // Render at letter size with gridlock active — the PDF page count is the truth
+  const letterPdf = await renderTypstPdf({
+    profilePath,
+    masterPath,
+    selectionsPath,
+  });
+  const letterDoc = await PDFDocument.load(letterPdf);
+  const pages = letterDoc.getPageCount();
+
+  // Also render auto-height to get content size for overflow estimates
   const autoPdf = await renderTypstPdf({
     profilePath,
     masterPath,
     selectionsPath,
     pageHeight: "auto",
   });
-  const doc = await PDFDocument.load(autoPdf);
-  const page = doc.getPage(0);
-  // Auto-height: page height = content + top margin (36pt) + bottom margin (36pt)
-  const pageHeightPt = page.getHeight();
-  const marginPt = 72; // 0.5in top + 0.5in bottom
-  const contentPt = pageHeightPt - marginPt;
-  // Convert pt to px: 1pt = 96/72 px
+  const autoDoc = await PDFDocument.load(autoPdf);
+  const autoPage = autoDoc.getPage(0);
+  // Auto-height margin: 39pt top + 39pt bottom (matches grid-margin-y in template)
+  const marginPt = 78;
+  const contentPt = autoPage.getHeight() - marginPt;
   const contentPx = Math.round(contentPt * (96 / 72));
 
-  const maxHeight = PAGE_HEIGHT_PX * maxPages;
-  const overflowPx = Math.max(0, contentPx - maxHeight);
+  const overflowPages = Math.max(0, pages - maxPages);
+  const overflowPx = overflowPages > 0
+    ? Math.max(0, contentPx - PAGE_HEIGHT_PX * maxPages)
+    : 0;
 
   return {
-    pages: contentPx / PAGE_HEIGHT_PX,
+    pages,
     max_pages: maxPages,
     content_px: contentPx,
     page_px: PAGE_HEIGHT_PX,

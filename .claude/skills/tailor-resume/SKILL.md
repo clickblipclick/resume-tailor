@@ -16,7 +16,7 @@ If no `jobs/*-<slug>/` directory exists yet, **always scaffold via the script**:
 ## Hard rules
 
 1. **Never apply a cut, override, or reordering without showing the user the specific change and the reason, and getting explicit approval.** Batch approval is fine ("looks good, proceed"); rejections can be specific ("all except 2 and 5").
-2. **Never skip the measure step.** Every selections change must be followed by `bun run render --out jobs/<slug>/resume.html <path-to-selections.yaml>` then `bun run measure <path-to-selections.yaml>`.
+2. **Never skip the measure step.** Every selections change must be followed by `bun run measure <path-to-selections.yaml>`.
 3. **Iteration cap: 5 fit-loop passes.** After the 5th, stop and ask the user for direction rather than thrashing.
 4. **Page limit.** Default is 1 page. If the user sets `max_pages` in selections.yaml, respect that limit. If `measure` reports overflow (`overflow_px > 0`), do not export.
 
