@@ -11,19 +11,45 @@ roles:
       - id: acme-led-migration
         text: Led migration of 40M+ records to a new lakehouse architecture, cutting query costs 35%.
         tags: [leadership, data]
-        metrics: [{label: records, value: "40M+"}, {label: cost_reduction, value: "35%"}]
       - id: acme-hired
         text: Hired and onboarded 5 engineers across platform and infra.
         tags: [hiring, leadership]
+
+  - id: globex-2018
+    company: Globex Inc
+    title: Software Engineer
+    start: 2018-06
+    end: 2022-02
+    location: New York, NY
+    tags: [frontend, react]
+    bullets:
+      - id: globex-dashboard
+        text: Built a real-time analytics dashboard serving 10k daily users.
+        tags: [frontend, react, performance]
+      - id: globex-design-system
+        text: Created a shared component library used across three product teams.
+        tags: [frontend, design-systems]
+
+# Controls how skill categories are labeled in the rendered resume.
+# Keys are category values from skills below; values are display labels.
+category_labels:
+  language: Languages
+  infrastructure: Infrastructure
+  specialty: Specialties
+
 skills:
-  - {name: Python, category: language, level: expert}
-  - {name: SQL, category: language, level: expert}
-  - {name: Postgres, category: infrastructure, level: advanced}
+  - { name: Python, category: language, level: expert }
+  - { name: SQL, category: language, level: expert }
+  - { name: Postgres, category: infrastructure, level: advanced }
+  # proper: false lowercases the name when it's not first in a comma-separated list
+  - { name: Data modeling, category: specialty, level: advanced, proper: false }
+
 education:
   - id: nyu-bs
     school: New York University
     degree: B.S. Computer Science
     year: 2016
+
 recognition:
   - id: example-award
     title: Example Industry Award
