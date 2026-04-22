@@ -14,9 +14,11 @@ bun run setup
 `setup` copies `content/*.example.yaml` to `content/*.yaml` (your private files, gitignored). Edit them with your details.
 
 If you have existing resume PDFs/markdown, drop them into `inbox/` and run:
+
 ```bash
 bun run ingest
 ```
+
 Then invoke the `ingest-resume-history` Claude skill to reconcile them into `content/master.yaml`.
 
 ## Tailor for a job
@@ -74,13 +76,13 @@ cp -r templates/default templates/my-template
 
 ```yaml
 roles:
-  - id: company-year        # stable ID, referenced in selections
+  - id: company-year # stable ID, referenced in selections
     company: Acme Corp
     title: Senior Engineer
     start: 2022-03
-    end: present             # or YYYY-MM
+    end: present # or YYYY-MM
     location: Remote
-    tags: [frontend, react]  # for filtering
+    tags: [frontend, react] # for filtering
     summary: One-line role summary.
     bullets:
       - id: company-shipped-feature

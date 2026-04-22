@@ -41,7 +41,9 @@ async function main() {
     report.push(`OK    ${entry.name} → .extracted/${outName}`);
   }
   console.log(report.join("\n"));
-  console.log(`\nExtraction complete. Invoke the ingest-resume-history Claude skill to reconcile into content/master.yaml.`);
+  console.log(
+    `\nExtraction complete. Invoke the ingest-resume-history Claude skill to reconcile into content/master.yaml.`,
+  );
 }
 
 await main();

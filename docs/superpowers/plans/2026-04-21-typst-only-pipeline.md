@@ -13,6 +13,7 @@
 ### Task 1: Rename template directory
 
 **Files:**
+
 - Rename: `templates/typst-default/` → `templates/default/`
 - Delete: `templates/default/resume.html.ejs`, `templates/default/resume.css` (the old HTML template)
 
@@ -32,11 +33,14 @@ Expected: `fonts/` directory and `resume.typ`
 - [ ] **Step 3: Update the template path in render-typst.mjs**
 
 In `scripts/render-typst.mjs`, change lines 12-13 from:
+
 ```js
 const TEMPLATE_PATH = path.join(paths.root, "templates", "typst-default", "resume.typ");
 const FONT_PATH = path.join(paths.root, "templates", "typst-default", "fonts");
 ```
+
 to:
+
 ```js
 const TEMPLATE_PATH = path.join(paths.root, "templates", "default", "resume.typ");
 const FONT_PATH = path.join(paths.root, "templates", "default", "fonts");
@@ -59,6 +63,7 @@ git commit -m "Rename typst-default template to default, remove HTML template"
 ### Task 2: Delete HTML pipeline scripts
 
 **Files:**
+
 - Delete: `scripts/render.mjs`
 - Delete: `scripts/export-pdf.mjs`
 - Delete: `scripts/measure.mjs`
@@ -89,6 +94,7 @@ git commit -m "Remove HTML/CSS/WeasyPrint pipeline scripts and tests"
 ### Task 3: Rename Typst scripts to primary names
 
 **Files:**
+
 - Rename: `scripts/render-typst.mjs` → `scripts/render.mjs`
 - Rename: `scripts/export-typst.mjs` → `scripts/export.mjs`
 - Rename: `scripts/measure-typst.mjs` → `scripts/measure.mjs`
@@ -106,10 +112,13 @@ mv scripts/measure-typst.mjs scripts/measure.mjs
 - [ ] **Step 2: Update import in export.mjs**
 
 In `scripts/export.mjs` (formerly `export-typst.mjs`), change line 4 from:
+
 ```js
 import { renderTypstPdf } from "./render-typst.mjs";
 ```
+
 to:
+
 ```js
 import { renderTypstPdf } from "./render.mjs";
 ```
@@ -117,10 +126,13 @@ import { renderTypstPdf } from "./render.mjs";
 - [ ] **Step 3: Update import in measure.mjs**
 
 In `scripts/measure.mjs` (formerly `measure-typst.mjs`), change line 4 from:
+
 ```js
 import { renderTypstPdf } from "./render-typst.mjs";
 ```
+
 to:
+
 ```js
 import { renderTypstPdf } from "./render.mjs";
 ```
@@ -135,19 +147,25 @@ mv tests/measure-typst.test.mjs tests/measure.test.mjs
 - [ ] **Step 5: Update test imports**
 
 In `tests/render.test.mjs`, change line 2 from:
+
 ```js
 import { renderTypstPdf } from "../scripts/render-typst.mjs";
 ```
+
 to:
+
 ```js
 import { renderTypstPdf } from "../scripts/render.mjs";
 ```
 
 In `tests/measure.test.mjs`, change line 3 from:
+
 ```js
 import { measureTypst } from "../scripts/measure-typst.mjs";
 ```
+
 to:
+
 ```js
 import { measureTypst } from "../scripts/measure.mjs";
 ```
@@ -169,11 +187,13 @@ git commit -m "Rename Typst scripts to primary names"
 ### Task 4: Update package.json
 
 **Files:**
+
 - Modify: `package.json`
 
 - [ ] **Step 1: Replace scripts section and remove ejs dependency**
 
 Replace the `scripts` section with:
+
 ```json
 "scripts": {
   "render":  "bun run scripts/render.mjs",
@@ -187,6 +207,7 @@ Replace the `scripts` section with:
 ```
 
 Remove `"ejs"` and `"chokidar"` from dependencies:
+
 ```json
 "dependencies": {
   "js-yaml": "^4.1.0",
@@ -217,11 +238,13 @@ git commit -m "Remove preview, ejs, chokidar; consolidate script entries"
 ### Task 5: Clean up paths.mjs
 
 **Files:**
+
 - Modify: `scripts/lib/paths.mjs`
 
 - [ ] **Step 1: Remove HTML-specific path entries**
 
 Replace the full content of `scripts/lib/paths.mjs` with:
+
 ```js
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -247,11 +270,14 @@ This removes `templateHtml`, `templateCss`, and the `templatePaths()` function. 
 - [ ] **Step 2: Update render.mjs to use paths instead of hardcoded paths**
 
 In `scripts/render.mjs`, replace lines 12-13:
+
 ```js
 const TEMPLATE_PATH = path.join(paths.root, "templates", "default", "resume.typ");
 const FONT_PATH = path.join(paths.root, "templates", "default", "fonts");
 ```
+
 with:
+
 ```js
 const TEMPLATE_PATH = paths.templateTyp;
 const FONT_PATH = paths.templateFonts;
@@ -276,16 +302,20 @@ git commit -m "Clean up paths.mjs: remove HTML paths, add Typst paths"
 ### Task 6: Update Claude skills
 
 **Files:**
+
 - Modify: `.claude/skills/tailor-resume/SKILL.md`
 
 - [ ] **Step 1: Update tailor-resume skill**
 
 In `.claude/skills/tailor-resume/SKILL.md`, replace the render + measure commands in section 3 (lines 63-67):
+
 ```
 bun run render --out jobs/<slug>/resume.html <path-to-selections.yaml>
 bun run measure <path-to-selections.yaml>
 ```
+
 with:
+
 ```
 bun run measure <path-to-selections.yaml>
 ```
@@ -293,10 +323,13 @@ bun run measure <path-to-selections.yaml>
 The HTML render step is no longer needed — measure calls render internally.
 
 Replace the export command in section 5 (line 83):
+
 ```
 bun run export --out jobs/<slug>/resume.pdf <path-to-selections.yaml>
 ```
+
 with:
+
 ```
 bun run export <path-to-selections.yaml> --out jobs/<slug>/resume.pdf
 ```
@@ -315,6 +348,7 @@ git commit -m "Update tailor-resume skill for Typst-only pipeline"
 ### Task 7: Rename job output files
 
 **Files:**
+
 - Rename: `jobs/2026-04-20-superhuman-fullstack/resume-typst.pdf` → `jobs/2026-04-20-superhuman-fullstack/resume.pdf`
 
 - [ ] **Step 1: Rename the typst PDF and remove HTML artifacts**

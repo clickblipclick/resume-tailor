@@ -93,6 +93,7 @@ The tailor skill's render/measure loop remains on the HTML pipeline (fast browse
 ### Typst installation
 
 Scripts check for `typst` on PATH at startup. If not found, exit with:
+
 ```
 Error: typst not found. Install with: brew install typst
 ```

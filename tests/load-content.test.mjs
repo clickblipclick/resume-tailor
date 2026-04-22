@@ -17,11 +17,9 @@ describe("resolveResume", () => {
     expect(resume.roles[0].id).toBe("acme-2022");
     expect(resume.roles[0].bullets).toHaveLength(2);
     expect(resume.roles[0].bullets[1].text).toBe(
-      "Hired 5 engineers in 6 months for a growing platform team"
+      "Hired 5 engineers in 6 months for a growing platform team",
     );
-    expect(resume.skills).toEqual([
-      { name: "Python", category: "language", level: "expert" },
-    ]);
+    expect(resume.skills).toEqual([{ name: "Python", category: "language", level: "expert" }]);
     expect(resume.recognition).toEqual([
       { id: "sample-award", title: "Sample Award", description: "Best Migration", year: 2023 },
     ]);
@@ -77,7 +75,7 @@ describe("resolveResume", () => {
           role_order: ["acme-2022"],
           bullets: { "acme-2022": [{ id: "does-not-exist" }] },
         },
-      })
+      }),
     ).rejects.toThrow(/does-not-exist/);
   });
 });

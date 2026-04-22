@@ -20,6 +20,7 @@ First-time setup, or whenever the user adds new source material (old resumes, wo
 ### 1. Extract
 
 Run:
+
 ```
 bun run ingest
 ```
@@ -34,15 +35,17 @@ This reads everything in `inbox/` and writes plain-text versions to `inbox/.extr
 ### 3. Propose a reconciled master
 
 Build a proposed `master.yaml` that:
+
 - Collects roles across all sources, keyed by `(company, title, start)` for dedupe.
 - Merges bullet variants for the same role: prefer longer/more specific wording; flag conflicts to the user.
 - Assigns stable IDs. ID scheme: `<company-slug>-<startYear>` for roles; `<role-id>-<keyword>` for bullets.
 - Preserves any existing IDs in the current `master.yaml` exactly — do not renumber.
 
 Present the proposal as:
+
 - A list of new roles being added (with reasoning: "from Acme-2023.pdf").
 - A list of new bullets per existing role.
-- A list of *possible* duplicates you'd like confirmation on.
+- A list of _possible_ duplicates you'd like confirmation on.
 
 ### 4. Apply on approval
 

@@ -34,6 +34,7 @@ tests/
 ### Task 1: Install Typst and Bundle Inter Font
 
 **Files:**
+
 - Create: `templates/typst-default/fonts/OFL.txt`
 - Create: `templates/typst-default/fonts/` (Inter .ttf files)
 
@@ -45,6 +46,7 @@ Expected: `typst --version` prints a version string.
 - [ ] **Step 2: Download Inter font files**
 
 Run:
+
 ```bash
 mkdir -p templates/typst-default/fonts
 curl -L "https://github.com/rsms/inter/releases/download/v4.1/Inter-4.1.zip" -o /tmp/inter.zip
@@ -77,6 +79,7 @@ git commit -m "Add Inter font bundle for Typst template"
 ### Task 2: Create the Typst Template
 
 **Files:**
+
 - Create: `templates/typst-default/resume.typ`
 
 - [ ] **Step 1: Write the Typst template**
@@ -295,6 +298,7 @@ git commit -m "Add Typst resume template matching default HTML layout"
 ### Task 3: Create `render-typst.mjs`
 
 **Files:**
+
 - Create: `scripts/render-typst.mjs`
 
 - [ ] **Step 1: Write the failing test**
@@ -420,6 +424,7 @@ git commit -m "Add render-typst script with test"
 ### Task 4: Create `measure-typst.mjs`
 
 **Files:**
+
 - Create: `scripts/measure-typst.mjs`
 - Modify: `templates/typst-default/resume.typ` (add pageHeight input support)
 
@@ -582,6 +587,7 @@ git commit -m "Add measure-typst script with two-pass content height detection"
 ### Task 5: Create `export-typst.mjs` and Wire Up package.json
 
 **Files:**
+
 - Create: `scripts/export-typst.mjs`
 - Modify: `package.json`
 
@@ -646,6 +652,7 @@ git commit -m "Add export-typst CLI and wire up package.json scripts"
 ### Task 6: Visual QA and Template Tuning
 
 **Files:**
+
 - Modify: `templates/typst-default/resume.typ`
 
 - [ ] **Step 1: Generate both PDFs side-by-side**
@@ -659,6 +666,7 @@ open /tmp/html-resume.pdf /tmp/typst-resume.pdf
 - [ ] **Step 2: Compare and adjust**
 
 Visually compare the two PDFs. Adjust spacing, font sizes, and grid proportions in `resume.typ` until the Typst output closely matches the HTML version. Key areas to check:
+
 - Header alignment (name/contact info positioning)
 - Section heading alignment (right-aligned labels)
 - Bullet indentation and spacing
@@ -668,6 +676,7 @@ Visually compare the two PDFs. Adjust spacing, font sizes, and grid proportions 
 - [ ] **Step 3: Verify ATS parsing**
 
 Copy text from the Typst PDF (Cmd+A, Cmd+C in Preview). Paste into a text editor. Verify:
+
 - Text is in correct reading order
 - No garbled characters or split words
 - Section headings are recognizable

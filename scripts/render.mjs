@@ -30,9 +30,12 @@ export async function renderTypstPdf({
       "compile",
       TEMPLATE_PATH,
       outPath,
-      "--root", "/",
-      "--font-path", FONT_PATH,
-      "--input", `data=${dataPath}`,
+      "--root",
+      "/",
+      "--font-path",
+      FONT_PATH,
+      "--input",
+      `data=${dataPath}`,
     ];
 
     if (pageHeight) {

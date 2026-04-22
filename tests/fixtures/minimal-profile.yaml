@@ -1,4 +1,4 @@
 name: Test User
 email: test@example.com
 links:
-  - {label: GitHub, href: https://github.com/test}
+  - { label: GitHub, href: https://github.com/test }

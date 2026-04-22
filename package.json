@@ -3,17 +3,22 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "render":  "bun run scripts/render.mjs",
-    "export":  "bun run scripts/export.mjs",
+    "render": "bun run scripts/render.mjs",
+    "export": "bun run scripts/export.mjs",
     "measure": "bun run scripts/measure.mjs",
-    "tailor":  "bun run scripts/tailor.mjs",
-    "ingest":  "bun run scripts/ingest.mjs",
-    "setup":   "bun run scripts/setup.mjs",
-    "test":    "bun test"
+    "tailor": "bun run scripts/tailor.mjs",
+    "ingest": "bun run scripts/ingest.mjs",
+    "setup": "bun run scripts/setup.mjs",
+    "test": "bun test",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
   },
   "dependencies": {
     "js-yaml": "^4.1.0",
     "pdf-lib": "^1.17.1",
     "pdf-parse": "^1.1.1"
+  },
+  "devDependencies": {
+    "prettier": "^3.8.3"
   }
 }

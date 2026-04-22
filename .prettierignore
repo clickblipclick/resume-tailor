@@ -1,0 +1,9 @@
+node_modules
+bun.lock
+*.typ
+*.pdf
+*.otf
+jobs
+inbox
+content/master.yaml
+content/profile.yaml

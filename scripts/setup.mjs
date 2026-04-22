@@ -5,14 +5,23 @@ import { paths } from "./lib/paths.mjs";
 
 async function copyIfMissing(src, dest) {
   const exists = await fs.stat(dest).catch(() => null);
-  if (exists) { console.log(`SKIP  ${path.relative(paths.root, dest)} already exists`); return; }
+  if (exists) {
+    console.log(`SKIP  ${path.relative(paths.root, dest)} already exists`);
+    return;
+  }
   await fs.copyFile(src, dest);
   console.log(`OK    ${path.relative(paths.root, dest)}`);
 }
 
 await fs.mkdir(paths.content, { recursive: true });
-await copyIfMissing(path.join(paths.content, "profile.example.yaml"), path.join(paths.content, "profile.yaml"));
-await copyIfMissing(path.join(paths.content, "master.example.yaml"),  path.join(paths.content, "master.yaml"));
+await copyIfMissing(
+  path.join(paths.content, "profile.example.yaml"),
+  path.join(paths.content, "profile.yaml"),
+);
+await copyIfMissing(
+  path.join(paths.content, "master.example.yaml"),
+  path.join(paths.content, "master.yaml"),
+);
 await fs.mkdir(paths.inbox, { recursive: true });
 await fs.mkdir(path.join(paths.jobs, "archive"), { recursive: true });
 console.log(`\nReady. Next steps:

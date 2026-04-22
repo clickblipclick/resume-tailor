@@ -17,12 +17,15 @@
 - [ ] **Step 1: Verify weasyprint CLI is available**
 
 Run:
+
 ```bash
 weasyprint --version
 ```
+
 Expected: A version string like `WeasyPrint version 63.1`
 
 If not installed, run:
+
 ```bash
 brew install weasyprint
 ```
@@ -30,10 +33,13 @@ brew install weasyprint
 - [ ] **Step 2: Verify Python weasyprint module is importable**
 
 Run:
+
 ```bash
 python3 -c "import weasyprint; print(weasyprint.__version__)"
 ```
+
 Expected: Same version number. If this fails, run:
+
 ```bash
 pip3 install weasyprint
 ```
@@ -43,6 +49,7 @@ pip3 install weasyprint
 ### Task 2: CSS compatibility — remove subgrid and unsupported properties
 
 **Files:**
+
 - Modify: `templates/default/resume.css:51-56`
 
 WeasyPrint does not support `subgrid`. The current CSS uses `grid-template-columns: subgrid` on `.grid > section` and relies on the 6-column parent grid for alignment. Replace with explicit column definitions that achieve the same layout.
@@ -69,7 +76,7 @@ function runWeasyprint(htmlPath, pdfPath) {
     let stderr = "";
     proc.stderr.on("data", (d) => (stderr += d));
     proc.on("close", (code) =>
-      code === 0 ? resolve() : reject(new Error(`weasyprint exit ${code}: ${stderr}`))
+      code === 0 ? resolve() : reject(new Error(`weasyprint exit ${code}: ${stderr}`)),
     );
   });
 }
@@ -104,6 +111,7 @@ describe("WeasyPrint CSS compatibility", () => {
 - [ ] **Step 2: Run the test to see if it passes or fails**
 
 Run:
+
 ```bash
 bun test tests/export-weasyprint.test.mjs
 ```
@@ -116,10 +124,10 @@ In `templates/default/resume.css`, replace the subgrid rule:
 
 ```css
 .grid > section {
-    display: grid;
-    grid-column: 1 / 7;
-    grid-template-columns: subgrid;
-    break-inside: avoid;
+  display: grid;
+  grid-column: 1 / 7;
+  grid-template-columns: subgrid;
+  break-inside: avoid;
 }
 ```
 
@@ -127,25 +135,28 @@ With:
 
 ```css
 .grid > section {
-    display: grid;
-    grid-column: 1 / 7;
-    grid-template-columns: repeat(6, 1fr);
-    gap: var(--baseline);
-    break-inside: avoid;
+  display: grid;
+  grid-column: 1 / 7;
+  grid-template-columns: repeat(6, 1fr);
+  gap: var(--baseline);
+  break-inside: avoid;
 }
 ```
 
 - [ ] **Step 4: Run the test again**
 
 Run:
+
 ```bash
 bun test tests/export-weasyprint.test.mjs
 ```
+
 Expected: PASS — a valid PDF is produced.
 
 - [ ] **Step 5: Visual check in preview**
 
 Run:
+
 ```bash
 bun run preview
 ```
@@ -164,6 +175,7 @@ git commit -m "Add WeasyPrint CSS compatibility and render test"
 ### Task 3: Replace export-pdf.mjs with WeasyPrint subprocess
 
 **Files:**
+
 - Modify: `scripts/export-pdf.mjs` (full rewrite)
 - Modify: `tests/export.test.mjs` (no changes needed — same interface)
 
@@ -185,7 +197,7 @@ function runWeasyprint(htmlPath, pdfPath) {
     let stderr = "";
     proc.stderr.on("data", (d) => (stderr += d));
     proc.on("close", (code) =>
-      code === 0 ? resolve() : reject(new Error(`weasyprint exit ${code}: ${stderr}`))
+      code === 0 ? resolve() : reject(new Error(`weasyprint exit ${code}: ${stderr}`)),
     );
   });
 }
@@ -203,13 +215,14 @@ async function htmlToPdf(html) {
   }
 }
 
-export async function exportPdfBuffer({
-  profilePath,
-  masterPath,
-  selectionsPath,
-  template,
-} = {}) {
-  const html = await renderResumeHtml({ profilePath, masterPath, selectionsPath, template, inlineCss: true });
+export async function exportPdfBuffer({ profilePath, masterPath, selectionsPath, template } = {}) {
+  const html = await renderResumeHtml({
+    profilePath,
+    masterPath,
+    selectionsPath,
+    template,
+    inlineCss: true,
+  });
   return await htmlToPdf(html);
 }
 
@@ -229,27 +242,33 @@ if (import.meta.main) {
 - [ ] **Step 2: Run the existing export test**
 
 Run:
+
 ```bash
 bun test tests/export.test.mjs
 ```
+
 Expected: PASS — `exportPdfBuffer` still returns a valid PDF buffer > 1000 bytes with no `selections.yaml` embedded.
 
 - [ ] **Step 3: Run the WeasyPrint CSS test too**
 
 Run:
+
 ```bash
 bun test tests/export-weasyprint.test.mjs
 ```
+
 Expected: PASS
 
 - [ ] **Step 4: Manual test — export a real resume**
 
 Run:
+
 ```bash
 bun run export -- --out /tmp/test-weasy.pdf
 ```
 
 Open `/tmp/test-weasy.pdf` and verify:
+
 1. Layout looks correct
 2. Text selects and copies cleanly
 3. Links are clickable
@@ -266,6 +285,7 @@ git commit -m "Replace Playwright with WeasyPrint for PDF export"
 ### Task 4: Create Python measurement helper
 
 **Files:**
+
 - Create: `scripts/lib/measure-weasyprint.py`
 
 - [ ] **Step 1: Write the Python measurement script**
@@ -309,19 +329,23 @@ if __name__ == "__main__":
 - [ ] **Step 2: Test the Python script directly**
 
 Run:
+
 ```bash
 echo '<!doctype html><html><head><style>@page{size:Letter;margin:0.5in}</style></head><body><p>Hello</p></body></html>' > /tmp/test-measure.html
 python3 scripts/lib/measure-weasyprint.py /tmp/test-measure.html
 ```
+
 Expected: JSON like `{"pages": 1.0, "max_pages": 1}` (exactly 1 page or less for a single paragraph)
 
 - [ ] **Step 3: Test with overflowing content**
 
 Run:
+
 ```bash
 python3 -c "lines = ''.join(f'<p>Line {i}</p>' for i in range(300)); print(f'<!doctype html><html><head><style>@page{{size:Letter;margin:0.5in}} body{{font:12pt sans-serif;margin:0}}</style></head><body>{lines}</body></html>')" > /tmp/test-measure-long.html
 python3 scripts/lib/measure-weasyprint.py /tmp/test-measure-long.html
 ```
+
 Expected: JSON like `{"pages": 3.45, "max_pages": 1}` — pages > 1
 
 - [ ] **Step 4: Commit**
@@ -336,6 +360,7 @@ git commit -m "Add Python WeasyPrint measurement helper"
 ### Task 5: Replace measure.mjs with WeasyPrint subprocess
 
 **Files:**
+
 - Modify: `scripts/measure.mjs` (full rewrite)
 - Modify: `tests/measure.test.mjs`
 
@@ -349,9 +374,10 @@ import { measureHtml } from "../scripts/measure.mjs";
 
 const short = `<!doctype html><html><head><style>@page{size:Letter;margin:0.5in} body{font:12pt sans-serif}</style></head><body><p>Hello</p></body></html>`;
 
-const long = `<!doctype html><html><head><style>@page{size:Letter;margin:0.5in} body{font:12pt sans-serif;margin:0}</style></head><body>${
-  Array.from({ length: 300 }, (_, i) => `<p>Line ${i}</p>`).join("")
-}</body></html>`;
+const long = `<!doctype html><html><head><style>@page{size:Letter;margin:0.5in} body{font:12pt sans-serif;margin:0}</style></head><body>${Array.from(
+  { length: 300 },
+  (_, i) => `<p>Line ${i}</p>`,
+).join("")}</body></html>`;
 
 describe("measureHtml", () => {
   test("short page reports <= 1 page", async () => {
@@ -371,9 +397,11 @@ describe("measureHtml", () => {
 - [ ] **Step 2: Run the test to verify it fails**
 
 Run:
+
 ```bash
 bun test tests/measure.test.mjs
 ```
+
 Expected: FAIL — `measure.mjs` still uses Playwright and returns the old shape.
 
 - [ ] **Step 3: Rewrite measure.mjs**
@@ -447,9 +475,11 @@ if (import.meta.main) {
 - [ ] **Step 4: Run the tests**
 
 Run:
+
 ```bash
 bun test tests/measure.test.mjs
 ```
+
 Expected: PASS — both short and long tests pass with the new shape.
 
 - [ ] **Step 5: Commit**
@@ -464,6 +494,7 @@ git commit -m "Replace Playwright with WeasyPrint for page measurement"
 ### Task 6: Remove Playwright dependency and clean up
 
 **Files:**
+
 - Modify: `package.json`
 - Delete: `tests/export-weasyprint.test.mjs` (fold into existing export test)
 
@@ -488,25 +519,31 @@ Delete `tests/export-weasyprint.test.mjs` — its purpose (verifying WeasyPrint 
 - [ ] **Step 3: Run bun install to update lockfile**
 
 Run:
+
 ```bash
 bun install
 ```
+
 Expected: Lockfile updates, Playwright is no longer installed.
 
 - [ ] **Step 4: Run all tests**
 
 Run:
+
 ```bash
 bun test
 ```
+
 Expected: All tests pass. No imports of `playwright` remain.
 
 - [ ] **Step 5: Verify no Playwright references remain**
 
 Run:
+
 ```bash
 grep -r "playwright\|chromium" scripts/ tests/ --include="*.mjs" --include="*.js"
 ```
+
 Expected: No output.
 
 - [ ] **Step 6: Commit**
@@ -525,6 +562,7 @@ git commit -m "Remove Playwright dependency"
 - [ ] **Step 1: Export a real resume PDF**
 
 Run (using an existing job slug if available, or the minimal fixtures):
+
 ```bash
 bun run export -- --out /tmp/weasyprint-final.pdf
 ```
@@ -532,6 +570,7 @@ bun run export -- --out /tmp/weasyprint-final.pdf
 - [ ] **Step 2: Verify PDF quality**
 
 Open `/tmp/weasyprint-final.pdf` and check:
+
 1. Layout matches the browser preview (`bun run preview`)
 2. All text selects and copies cleanly (no garbled characters)
 3. Links are clickable
@@ -540,15 +579,19 @@ Open `/tmp/weasyprint-final.pdf` and check:
 - [ ] **Step 3: Verify measurement**
 
 Run:
+
 ```bash
 bun run measure
 ```
+
 Expected: JSON output with `pages` as a fractional number and `max_pages`.
 
 - [ ] **Step 4: Run full test suite one final time**
 
 Run:
+
 ```bash
 bun test
 ```
+
 Expected: All tests pass.

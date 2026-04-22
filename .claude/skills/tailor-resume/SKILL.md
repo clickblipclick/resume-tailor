@@ -60,6 +60,7 @@ Wait for user approval. Apply approved changes to `jobs/<slug>/selections.yaml`.
 ### 3. Render + measure
 
 Run:
+
 ```
 bun run measure <path-to-selections.yaml>
 ```
@@ -69,6 +70,7 @@ Report the measure JSON back to the user.
 ### 4. If overflowing, propose cuts
 
 If `pages > max_pages`:
+
 - Identify candidate cuts sized to the reported `overflow_lines`.
 - Present each as diff-with-reasoning (what you'd drop or shorten, and why this bullet is least critical given the JD).
 - Wait for approval.
@@ -79,6 +81,7 @@ After 5 iterations with no fit, stop and ask the user whether to: (a) relax a co
 ### 5. Export
 
 When `pages <= max_pages`:
+
 ```
 bun run export <path-to-selections.yaml> --out jobs/<slug>/resume.pdf
 ```

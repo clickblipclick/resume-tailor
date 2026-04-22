@@ -14,9 +14,7 @@ export async function resolveResume({
 }) {
   const profile = await readYaml(profilePath);
   const master = await readYaml(masterPath);
-  const selections =
-    selectionsOverride ??
-    (selectionsPath ? await readYaml(selectionsPath) : null);
+  const selections = selectionsOverride ?? (selectionsPath ? await readYaml(selectionsPath) : null);
 
   if (!selections) {
     return {
@@ -68,7 +66,7 @@ export async function resolveResume({
 
   const recognition = selections.recognition_include
     ? (master.recognition ?? []).filter((r) => selections.recognition_include.includes(r.id))
-    : master.recognition ?? [];
+    : (master.recognition ?? []);
 
   const finalProfile = selections.profile_overrides
     ? { ...profile, ...selections.profile_overrides }
@@ -76,5 +74,14 @@ export async function resolveResume({
 
   const categoryLabels = { ...master.category_labels, ...selections.category_labels };
 
-  return { profile: finalProfile, roles, skills, skillGroups, categoryLabels, education: master.education ?? [], recognition, template: selections.template };
+  return {
+    profile: finalProfile,
+    roles,
+    skills,
+    skillGroups,
+    categoryLabels,
+    education: master.education ?? [],
+    recognition,
+    template: selections.template,
+  };
 }

@@ -15,7 +15,7 @@ roles:
         text: Hired five engineers in six months
         tags: [hiring]
 skills:
-  - {name: Python, category: language, level: expert}
+  - { name: Python, category: language, level: expert }
 recognition:
   - id: sample-award
     title: Sample Award

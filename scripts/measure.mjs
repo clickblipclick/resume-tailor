@@ -39,9 +39,7 @@ export async function measureTypst({
   const contentPx = Math.round(contentPt * (96 / 72));
 
   const overflowPages = Math.max(0, pages - maxPages);
-  const overflowPx = overflowPages > 0
-    ? Math.max(0, contentPx - PAGE_HEIGHT_PX * maxPages)
-    : 0;
+  const overflowPx = overflowPages > 0 ? Math.max(0, contentPx - PAGE_HEIGHT_PX * maxPages) : 0;
 
   return {
     pages,

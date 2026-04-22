@@ -3,6 +3,6 @@ email: jane@example.com
 phone: "+1 555-123-4567"
 location: Brooklyn, NY
 links:
-  - {label: Website, href: https://janedoe.example}
-  - {label: GitHub,  href: https://github.com/janedoe}
-  - {label: LinkedIn, href: https://www.linkedin.com/in/janedoe}
+  - { label: Website, href: https://janedoe.example }
+  - { label: GitHub, href: https://github.com/janedoe }
+  - { label: LinkedIn, href: https://www.linkedin.com/in/janedoe }
