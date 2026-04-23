@@ -9,9 +9,6 @@ import { resolveResume } from "./lib/load-content.mjs";
 
 const execFileAsync = promisify(execFile);
 
-const TEMPLATE_PATH = paths.templateTyp;
-const FONT_PATH = paths.templateFonts;
-
 export async function renderTypstPdf({
   profilePath = paths.profile,
   masterPath = paths.master,
@@ -19,6 +16,11 @@ export async function renderTypstPdf({
   pageHeight,
 } = {}) {
   const data = await resolveResume({ profilePath, masterPath, selectionsPath });
+
+  const templateName = data.template || "default";
+  const templateTyp = path.join(paths.templates, templateName, "resume.typ");
+  const templateFonts = path.join(paths.templates, templateName, "fonts");
+
   const tmpDir = await fs.mkdtemp(path.join(os.tmpdir(), "resume-typst-"));
   const dataPath = path.join(tmpDir, "data.json");
   const outPath = path.join(tmpDir, "resume.pdf");
@@ -28,12 +30,12 @@ export async function renderTypstPdf({
 
     const args = [
       "compile",
-      TEMPLATE_PATH,
+      templateTyp,
       outPath,
       "--root",
       "/",
       "--font-path",
-      FONT_PATH,
+      templateFonts,
       "--input",
       `data=${dataPath}`,
     ];
