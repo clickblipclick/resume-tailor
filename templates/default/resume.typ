@@ -70,7 +70,19 @@
             place(top + left, dy: y, line(length: usable-width, stroke: 0.25pt + debug-color))
             y = y + baseline
           }
-          let cols = (col-width, gutter, col-width, gutter, col-width, gutter, col-width, gutter, col-width, gutter, col-width)
+          let cols = (
+            col-width,
+            gutter,
+            col-width,
+            gutter,
+            col-width,
+            gutter,
+            col-width,
+            gutter,
+            col-width,
+            gutter,
+            col-width,
+          )
           let x = 0pt
           place(top + left, dx: x, line(start: (0pt, 0pt), end: (0pt, usable-height), stroke: 0.25pt + debug-color))
           for w in cols {
@@ -95,8 +107,7 @@
   grid(
     columns: (col-width, content-width),
     column-gutter: gutter,
-    align(right, text(size: heading-size, weight: 600, heading)),
-    content,
+    align(right, text(size: heading-size, weight: 600, heading)), content,
   )
 }
 
